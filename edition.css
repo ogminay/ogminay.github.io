@@ -165,3 +165,10 @@
 #sound.pause-icon::before,#filmControl.pause-icon::before,.song [aria-pressed=true] i::before{
  clip-path:polygon(0 0,32% 0,32% 100%,68% 100%,68% 0,100% 0,100% 100%,0 100%)
 }
+svg.mt-icon{display:inline-block;width:1em;height:1em;flex:none;vertical-align:-.135em;pointer-events:none}
+.row button .mt-icon,#viewer button .mt-icon,.close .mt-icon{width:22px;height:22px;vertical-align:middle}
+.close{display:grid;place-items:center;height:44px}
+#viewer .close{display:grid;place-items:center}
+.ticker .mt-icon{vertical-align:middle}
+.deck .mt-icon{width:18px;height:18px}
+#chain .drag .mt-icon{width:1.35em}

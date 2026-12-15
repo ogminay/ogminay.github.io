@@ -36,7 +36,7 @@ let side=0,expanded=false
 function list(){
  const k=1+side*2,rows=data.filter(r=>r[k])
  $('#tracks').innerHTML=rows.slice(0,expanded?rows.length:6).map((r,i)=>'<div class="track"><em>'+String(i+1).padStart(2,'0')+'</em>'+r[0]+'<span>'+r[k]+' МИН</span><strong>'+r[k+1].toLocaleString('ru')+' ₽</strong></div>').join('')
- $('#more').textContent=expanded?'СВЕРНУТЬ −':'ВСЕ УСЛУГИ ('+rows.length+') ＋'
+ $('#more').innerHTML=expanded?'СВЕРНУТЬ <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12H20"/></svg>':'ВСЕ УСЛУГИ ('+rows.length+') <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12H20M12 4V20"/></svg>'
  all('.tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',side===i))
 }
 all('.tabs button').forEach((b,i)=>b.onclick=()=>{side=i;expanded=false;list()})
@@ -163,7 +163,7 @@ tracks.forEach((song,i)=>{
  b.title=song.artist
  b.onclick=()=>toggleTrack(i)
  const link=document.createElement('a')
- link.href=song.url;link.textContent='↗';link.target='_blank';link.rel='noopener'
+ link.href=song.url;link.innerHTML='<svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg>';link.target='_blank';link.rel='noopener'
  link.setAttribute('aria-label',song.artist+' — '+song.title+' в Apple Music')
  row.append(b,link);$('#beats').append(row)
 })

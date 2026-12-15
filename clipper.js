@@ -172,7 +172,7 @@ async function mount(el){
  const skip=()=>{start=-5000}
  function toggle(on){
   detail=on;skip();fromY=scrollY
-  if(enlarge){enlarge.textContent=on?'ОБЩИЙ −':'МАКРО +';enlarge.setAttribute('aria-pressed',String(on))}
+  if(enlarge){enlarge.innerHTML=on?'ОБЩИЙ <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12H20"/></svg>':'МАКРО <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12H20M12 4V20"/></svg>';enlarge.setAttribute('aria-pressed',String(on))}
  }
  const turn=el.querySelector('.reverse')
  if(turn)turn.onclick=()=>{

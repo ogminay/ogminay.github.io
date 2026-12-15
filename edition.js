@@ -49,9 +49,9 @@ const crew=[
 crew.forEach(([name,rank,id,work],i)=>{
  const portrait=id===2730599?'sergey.jpg':'m'+(i+1)+'.webp'
  const art=document.createElement('article')
- art.innerHTML='<button class="cover" aria-haspopup="dialog"><img loading="lazy" src="'+portrait+'" alt=""><strong>'+name+'</strong><span>'+rank+'</span></button><a class="link" href="'+clients+id+'" target="_blank" rel="noopener">ЗАПИСАТЬСЯ ↗</a>'
+ art.innerHTML='<button class="cover" aria-haspopup="dialog"><img loading="lazy" src="'+portrait+'" alt=""><strong>'+name+'</strong><span>'+rank+'</span></button><a class="link" href="'+clients+id+'" target="_blank" rel="noopener">ЗАПИСАТЬСЯ <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>'
  art.querySelector('button').onclick=()=>{
-  $('#profile').innerHTML='<small>'+rank+'</small><h3>'+name+'</h3><img src="'+portrait+'" alt="'+name+'"><p>Мужская стрижка · '+(i?'2 000':'2 500')+' ₽<br>Стрижка и борода · '+(i?'3 200':'3 700')+' ₽</p>'+(work?'<a class="link" target="_blank" rel="noopener" href="'+work+'">РАБОТЫ МАСТЕРА ↗</a>':'<a class="link" href="#lookbook">ОБЩИЙ ЛУКБУК ↓</a>')+'<a class="cta" target="_blank" rel="noopener" href="'+clients+id+'">ЗАПИСАТЬСЯ ↗</a>'
+  $('#profile').innerHTML='<small>'+rank+'</small><h3>'+name+'</h3><img src="'+portrait+'" alt="'+name+'"><p>Мужская стрижка · '+(i?'2 000':'2 500')+' ₽<br>Стрижка и борода · '+(i?'3 200':'3 700')+' ₽</p>'+(work?'<a class="link" target="_blank" rel="noopener" href="'+work+'">РАБОТЫ МАСТЕРА <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>':'<a class="link" href="#lookbook">ОБЩИЙ ЛУКБУК <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3V21M4 13 12 21 20 13"/></svg></a>')+'<a class="cta" target="_blank" rel="noopener" href="'+clients+id+'">ЗАПИСАТЬСЯ <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>'
   $('#portfolio').showModal()
  }
  $('#crewCovers').append(art)
