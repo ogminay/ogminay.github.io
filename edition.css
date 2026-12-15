@@ -156,3 +156,12 @@
 #profile img[src="sergey.jpg"]{object-fit:cover;object-position:center 4%}
 
 .photos img:only-child{margin-inline:auto}
+
+/* Draw playback controls with the current text color on all platforms. */
+#sound::before,#filmControl::before,.song i::before{
+ content:"";display:block;width:11px;height:13px;background:currentColor;
+ clip-path:polygon(5% 0,100% 50%,5% 100%);margin:auto
+}
+#sound.pause-icon::before,#filmControl.pause-icon::before,.song [aria-pressed=true] i::before{
+ clip-path:polygon(0 0,32% 0,32% 100%,68% 100%,68% 0,100% 0,100% 100%,0 100%)
+}

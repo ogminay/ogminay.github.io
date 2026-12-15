@@ -142,7 +142,7 @@ function toggleTrack(i){
 sound.onclick=()=>toggleTrack(active)
 function syncPlayer(){
  const playing=!player.paused&&!player.ended
- sound.textContent=playing?'Ⅱ':'▶'
+ sound.classList.toggle('pause-icon',playing)
  sound.title=(playing?'Пауза':'Включить музыку')+' — '+tracks[active].title
  sound.setAttribute('aria-label',sound.title)
  $('#playback').textContent=playing?'Пауза':'Слушать'
@@ -152,7 +152,6 @@ function syncPlayer(){
   const on=active===j&&playing
   b.setAttribute('aria-pressed',on)
   b.setAttribute('aria-label',(on?'Пауза — ':'Слушать отрывок — ')+tracks[j].title)
-  b.querySelector('i').textContent=on?'Ⅱ':'▶'
  })
 }
 function problem(){feedback.textContent='Не удалось загрузить отрывок. Открой трек в Apple Music по стрелке справа.';syncPlayer()}
@@ -160,7 +159,7 @@ tracks.forEach((song,i)=>{
  const row=document.createElement('div')
  row.className='song'
  const b=document.createElement('button')
- b.innerHTML='<em>'+String(i+1).padStart(2,'0')+'</em><strong>'+song.title+'</strong><i>▶</i>'
+ b.innerHTML='<em>'+String(i+1).padStart(2,'0')+'</em><strong>'+song.title+'</strong><i aria-hidden="true"></i>'
  b.title=song.artist
  b.onclick=()=>toggleTrack(i)
  const link=document.createElement('a')

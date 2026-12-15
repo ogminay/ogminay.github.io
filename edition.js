@@ -11,7 +11,7 @@ function animateFilm(){
 film.onplaying=()=>film.classList.add('moving')
 filmControl.onclick=()=>{
  filmStopped=!filmStopped
- filmControl.textContent=filmStopped?'▶':'Ⅱ'
+ filmControl.classList.toggle('pause-icon',!filmStopped)
  filmControl.setAttribute('aria-label',filmStopped?'Включить фоновое видео':'Остановить фоновое видео')
  animateFilm()
 }
