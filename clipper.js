@@ -1,6 +1,7 @@
 ;(()=>{
 const pocket=matchMedia('(max-width:760px), (pointer:coarse)').matches
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+if(pocket&&location.protocol!=='file:'&&(!window.DecompressionStream||/^(slow-)?2g$/.test(navigator.connection?.effectiveType)))return
 if(navigator.connection?.saveData||navigator.deviceMemory<=2||reduce.matches)return
 const loadScript=src=>new Promise((resolve,reject)=>{
  const script=document.createElement('script')
@@ -16,7 +17,7 @@ async function buffer(path){
    const bytes=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
    if(bytes.byteLength<4)throw Error(url)
    return bytes
-  }catch(e){console.warn('Using full resolution asset',path)}
+  }catch(e){if(pocket)throw e;console.warn('Using full resolution asset',path)}
  }
  const res=await fetch(path+"?v=14")
  if(!res.ok)throw Error(path)
@@ -191,17 +192,26 @@ async function mount(el){
  el.onlostpointercapture=()=>drag=false
  window.addEventListener('pointermove',e=>{if(drag){spin+=(e.clientX-last)*.024;last=e.clientX}else if(e.pointerType==='mouse'){px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5}})
  el.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){skip();e.preventDefault();spin+=e.key==='ArrowRight'?.45:-.45}}
- function resize(){renderer.setPixelRatio(Math.min(devicePixelRatio,pocket?1.35:2,1380/el.clientWidth));renderer.setSize(el.clientWidth,el.clientHeight,false)}
- resize();window.addEventListener('resize',resize)
+ let lastSize=''
+ function resize(){
+  const size=el.clientWidth+'x'+el.clientHeight+'@'+devicePixelRatio
+  if(lastSize===size||!el.clientWidth)return
+  lastSize=size
+  renderer.setPixelRatio(Math.min(devicePixelRatio,pocket?1.35:2,1380/el.clientWidth));renderer.setSize(el.clientWidth,el.clientHeight,false)}
+ resize()
+ if(window.ResizeObserver)new ResizeObserver(resize).observe(el)
+ window.addEventListener('resize',resize)
  const smooth=x=>x*x*(3-2*x)
  const clamp=x=>Math.max(0,Math.min(x,1))
- let visible=true,request=0
- function queue(){if(!request&&visible&&!document.hidden&&!reduce.matches)request=requestAnimationFrame(frame)}
+ let visible=true,request=0,covered=!!document.querySelector('dialog[open]')
+ const overlays=new MutationObserver(()=>{covered=!!document.querySelector('dialog[open]');queue()})
+ document.querySelectorAll('dialog').forEach(d=>overlays.observe(d,{attributes:true,attributeFilter:['open']}))
+ function queue(){if(!covered&&!request&&visible&&!document.hidden&&!reduce.matches)request=requestAnimationFrame(frame)}
  function frame(time){
   request=0
-  if(!visible||document.hidden||reduce.matches)return
+  if(covered||!visible||document.hidden||reduce.matches)return
   queue()
-  if(time-prev<(innerWidth<761?32:15))return
+  if(time-prev<(pocket?32:15))return
   const dt=Math.min(.09,(time-prev)/1000);prev=time
   if(start===null)start=pocket||time>2600?-5000:Math.max(time,530)
   if(scrollY>3||chain)skip()

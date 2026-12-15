@@ -1,5 +1,16 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const menu=$('#menu'),burger=$('#burger'),viewer=$('#viewer'),machine=$('#machine'),motion=matchMedia('(prefers-reduced-motion: reduce)')
+if(matchMedia('(max-width:760px), (pointer:coarse)').matches&&!motion.matches){
+ const splash=$('.loader')
+ const reveal=()=>splash.classList.add('ready')
+ splash.onclick=reveal
+ if(location.hash&&location.hash!=='#home')splash.style.display='none'
+ const covers=[$('#home picture img'),machine.querySelector('img')]
+ const decoded=covers.map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve())
+ const minimum=new Promise(resolve=>setTimeout(resolve,300))
+ const cutoff=setTimeout(reveal,1320)
+ Promise.all([...decoded,minimum,document.fonts.ready]).then(()=>{clearTimeout(cutoff);reveal()})
+}
 burger.onclick=()=>{menu.showModal();burger.setAttribute('aria-expanded','true')}
 menu.onclick=e=>{if(e.target.closest('button,a'))menu.close()}
 menu.onclose=()=>burger.setAttribute('aria-expanded','false')
@@ -46,7 +57,7 @@ let photos,index
 function slide(delta){index=(index+delta+photos.length)%photos.length;$('#viewer img').src=photos[index]+'.webp';flash()}
 function gallery(sel,files,label){
  files.forEach((f,i)=>{
- const b=document.createElement('button');b.innerHTML='<img loading="lazy" src="'+f+'.webp" alt="'+label+' '+(i+1)+'">'
+ const b=document.createElement('button');b.innerHTML='<img loading="lazy" data-src="'+f+'.webp" alt="'+label+' '+(i+1)+'">'
  b.onclick=()=>{photos=files;index=i;slide(0);viewer.showModal()}
  $(sel).append(b)
  })}
@@ -177,3 +188,4 @@ player.ontimeupdate=()=>{
  $('#beats').style.setProperty('--pos',pct+'%')
 }
 syncPlayer()
+

@@ -1,5 +1,10 @@
 const film=$('#film'),filmControl=$('#filmControl')
-let filmStopped=false,filmVisible=false
+const slowLink=/^(slow-)?2g$/.test(navigator.connection?.effectiveType)
+let filmStopped=slowLink||navigator.deviceMemory<=2,filmVisible=false
+if(filmStopped){
+ filmControl.classList.remove('pause-icon')
+ filmControl.setAttribute('aria-label','Включить фоновое видео')
+}
 let filmReady=!matchMedia('(max-width:760px), (pointer:coarse)').matches
 function allowFilm(){
  if(filmReady)return
@@ -14,8 +19,8 @@ function animateFilm(){
  if(!filmReady)return
  const show=filmVisible&&!document.hidden&&!motion.matches&&!navigator.connection?.saveData
  filmControl.hidden=!show
- if(show&&!filmStopped){
-  if(!film.src)film.src=matchMedia('(max-width:760px) and (orientation:portrait)').matches?'mobile.mp4':'desktop.mp4'
+ if(show&&!filmStopped&&!$('dialog[open]')){
+  if(!film.src)film.src=matchMedia('(max-width:760px) and (orientation:portrait)').matches?'mobile.mp4?v=23':'desktop.mp4'
   film.play().catch(()=>{film.classList.remove('moving')})
  }else film.pause()
 }
@@ -60,7 +65,7 @@ const crew=[
 crew.forEach(([name,rank,id,work],i)=>{
  const portrait=id===2730599?'sergey.jpg':'m'+(i+1)+'.webp'
  const art=document.createElement('article')
- art.innerHTML='<button class="cover" aria-haspopup="dialog"><img loading="lazy" src="'+portrait+'" alt=""><strong>'+name+'</strong><span>'+rank+'</span></button><a class="link" href="'+clients+id+'" target="_blank" rel="noopener">ЗАПИСАТЬСЯ <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>'
+ art.innerHTML='<button class="cover" aria-haspopup="dialog"><img loading="lazy" data-src="'+portrait+'" alt=""><strong>'+name+'</strong><span>'+rank+'</span></button><a class="link" href="'+clients+id+'" target="_blank" rel="noopener">ЗАПИСАТЬСЯ <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>'
  art.querySelector('button').onclick=()=>{
   $('#profile').innerHTML='<small>'+rank+'</small><h3>'+name+'</h3><img src="'+portrait+'" alt="'+name+'"><p>Мужская стрижка · '+(i?'2 000':'2 500')+' ₽<br>Стрижка и борода · '+(i?'3 200':'3 700')+' ₽</p>'+(work?'<a class="link" target="_blank" rel="noopener" href="'+work+'">РАБОТЫ МАСТЕРА <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>':'<a class="link" href="#lookbook">ОБЩИЙ ЛУКБУК <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3V21M4 13 12 21 20 13"/></svg></a>')+'<a class="cta" target="_blank" rel="noopener" href="'+clients+id+'">ЗАПИСАТЬСЯ <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>'
   $('#portfolio').showModal()
@@ -140,3 +145,35 @@ $('#passform').onsubmit=e=>{
  document.body.append(a);a.click();a.remove()
  img.scrollIntoView({block:'nearest'})
 }
+
+
+// Wait for the section to approach before requesting its images.
+function revealPicture(img){
+ img.decoding='async'
+ img.src=img.dataset.src
+ img.removeAttribute('data-src')
+}
+const pictures=all('img[data-src]')
+if('IntersectionObserver' in window && matchMedia('(max-width:760px), (pointer:coarse)').matches){
+ const nearby=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   nearby.unobserve(entry.target)
+   revealPicture(entry.target)
+  }
+ },{rootMargin:'260px 0px',scrollMargin:'0px 220px'})
+ pictures.forEach(img=>nearby.observe(img))
+}else pictures.forEach(revealPicture)
+let swipeStart=null
+viewer.addEventListener('touchstart',e=>{
+ swipeStart=e.touches.length===1 && e.target.tagName==='IMG'?e.touches[0]:null
+},{passive:true})
+viewer.addEventListener('touchend',e=>{
+ if(!swipeStart)return
+ const dx=e.changedTouches[0].clientX-swipeStart.clientX
+ const dy=e.changedTouches[0].clientY-swipeStart.clientY
+ swipeStart=null
+ if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy))slide(dx<0?1:-1)
+},{passive:true})
+viewer.addEventListener('touchcancel',()=>swipeStart=null)
+const overlayWatch=new MutationObserver(animateFilm)
+all('dialog').forEach(dialog=>overlayWatch.observe(dialog,{attributes:true,attributeFilter:['open']}))
