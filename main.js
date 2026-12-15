@@ -10,6 +10,18 @@ const menu=$('#menu'),burger=$('#burger'),viewer=$('#viewer'),machine=$('#machin
  function onKey(e){if(e.key==='Escape'||e.key==='Tab')dismiss()}
  if(motion.matches||(location.hash&&location.hash!=='#home'))dismiss()
  else{
+  const digits=all('#numberRun use')
+  const start=performance.now()
+  let previous='000'
+  function count(now){
+   if(splash.hidden)return
+   const progress=Math.max(0,Math.min(1,(now-start)/1800))
+   const value=String(Math.floor(812*(1-(1-progress)**1.65))).padStart(3,'0')
+   digits.forEach((digit,i)=>{if(value[i]!==previous[i])digit.setAttribute('href','#count'+value[i])})
+   previous=value
+   if(progress<1)requestAnimationFrame(count)
+  }
+  requestAnimationFrame(count)
   splash.onanimationend=e=>{if(e.target===splash&&e.animationName==='openStage')dismiss()}
   window.addEventListener('keydown',onKey)
   window.addEventListener('scroll',dismiss,{passive:true})
