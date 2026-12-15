@@ -13,7 +13,7 @@ const menu=$('#menu'),burger=$('#burger'),viewer=$('#viewer'),machine=$('#machin
   splash.onanimationend=e=>{if(e.target===splash&&e.animationName==='openStage')dismiss()}
   window.addEventListener('keydown',onKey)
   window.addEventListener('scroll',dismiss,{passive:true})
-  setTimeout(dismiss,2350)
+  setTimeout(dismiss,3300)
  }
 }
 burger.onclick=()=>{menu.showModal();burger.setAttribute('aria-expanded','true')}
