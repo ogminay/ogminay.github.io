@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MEN'S TERRITORY®︎ — барбершоп в Санкт-Петербурге</title>
 <meta name="description" content="Мужские и детские стрижки, оформление бороды и бритьё на Съезжинской, 19. Цены, работы барберов и онлайн-запись в Men's Territory. Ежедневно с 10 до 21.">
-<meta name="theme-color" content="#050505"><link rel="icon" href="logo.svg"><link rel="preload" href="clipper.webp?v=15" as="image" fetchpriority="high"><style>@font-face{font-family:Hours;src:url(hours.ttf);font-weight:900;font-display:swap}
+<meta name="theme-color" content="#050505"><link rel="icon" href="logo.svg"><link rel="preload" href="logo.svg" as="image" fetchpriority="high"><link rel="preload" href="clipper.webp?v=15" as="image" fetchpriority="high"><style>@font-face{font-family:Hours;src:url(hours.ttf);font-weight:900;font-display:swap}
 @font-face{font-family:Anton;src:url(display.ttf);font-display:swap}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px;--pad:5vw;--bar:clamp(50px,7svh,78px);--hero:max(630px,100svh - var(--bar));--size:min(49vw,81svh);--white:#f5f4f0}
 body{margin:0;color:var(--white);background:#0b0b0b;font:16px Arial,sans-serif}
@@ -340,21 +340,27 @@ img[data-src]{visibility:hidden}
  .row button{width:44px}
  .row h2{font-size:min(12vw,80px)}
 }
-/* 812 — use the existing display typeface outlines without waiting for fonts. */
-.loader{position:fixed;inset:0;height:100dvh;display:grid;place-items:center;z-index:200;animation:openStage 3s both;touch-action:manipulation;overflow:hidden}
+/* Three slices share the original logo. The intact mark replaces them at rest. */
+.loader{position:fixed;inset:0;height:100dvh;display:grid;place-items:center;z-index:200;background:#000;animation:openStage 3s both;touch-action:manipulation}
 .loader[hidden]{display:none}
+.loader::before{content:"";position:absolute;inset:-220px 0;background:#000}
 html:has(.loader:not([hidden])){overscroll-behavior:none;background:#000}
-.loader::before{content:"";position:absolute;inset:0;background:#000;animation:clearInk .22s 2.34s both}
-.counterArt{position:absolute;width:min(78vw,88svh,820px);height:auto;aspect-ratio:3200/1820;overflow:visible;transform:translateY(-2svh)}
-.counterArt .cutout{animation:showCut 3s steps(1,end) both}
-@keyframes showCut{0%{visibility:hidden}74%,100%{visibility:visible}}
-.counterArt .paper{animation:clearInk .24s 2.32s both}
-.counterArt .rush{transform-origin:1600px 910px;animation:rushIn .64s 2.36s cubic-bezier(.68,0,.37,1) both}
-.counterTitle{position:absolute;top:calc(48% + min(22.2vw,25.1svh,234px) + clamp(17px,3svh,32px));font:700 clamp(11px,1.1vw,17px)/1 Arial,sans-serif;letter-spacing:.33em;padding-left:.33em;white-space:nowrap;color:#f5f4f0;animation:signature 3s both}
-@keyframes signature{0%,59%{opacity:0;transform:translateY(5px)}64%,78%{opacity:1;transform:none}84%,100%{opacity:0}}
-@keyframes clearInk{from{opacity:1}to{opacity:0}}
-@keyframes rushIn{from{transform:scale(1)}to{transform:scale(9)}}
-@keyframes openStage{0%,88%{opacity:1}100%{opacity:0;visibility:hidden}}
+.assembly{display:block;position:relative;width:min(66vw,64svh,420px);aspect-ratio:340/232;animation:lockup 3s both}
+.assembly img{position:absolute;inset:0;width:100%;height:100%;animation:assemble 1.65s both;user-select:none}
+.assembly .upper{clip-path:inset(0 0 67%);--entry:translate(-85%,-55%);--rest:translate(0,-7%)}
+.assembly .lower{clip-path:inset(52.4% 0 0);--entry:translate(85%,55%);--rest:translate(0,7%);animation-duration:1.43s;animation-delay:.22s}
+.assembly .blade{clip-path:inset(32.8% 0 47.4%);--entry:translate(-110%,0);--rest:translate(0,0);animation-duration:.97s;animation-delay:.68s}
+.assembly .intact{animation:whole 1.65s steps(1,end) both}
+@keyframes assemble{
+ 0%{opacity:0;transform:var(--entry);animation-timing-function:cubic-bezier(.15,.76,.22,1)}
+ 49%,71%{opacity:1;transform:var(--rest)}
+ 71%{animation-timing-function:cubic-bezier(.72,0,.2,1)}
+ 99.99%{opacity:1;transform:none}
+ 100%{opacity:0;transform:none}
+}
+@keyframes whole{from{opacity:0}to{opacity:1}}
+@keyframes lockup{0%,55%{transform:none}59%{transform:scale(.97)}67%,83%{transform:none;opacity:1}100%{transform:scale(1.09);opacity:0}}
+@keyframes openStage{0%,85%{opacity:1}100%{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.loader{display:none}}
 
 @media(max-width:760px){
@@ -374,15 +380,13 @@ html.touch-chain #chain:focus,html.touch-chain #chain button:focus,html.touch-ch
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Men's Territory","telephone":"+79516628684","address":{"@type":"PostalAddress","streetAddress":"Съезжинская улица, 19","addressLocality":"Санкт-Петербург","addressCountry":"RU"},"openingHours":"Mo-Su 10:00-21:00","sameAs":["https://telegram.me/mensteritory","https://yandex.ru/maps/org/188800917806"],"geo":{"@type":"GeoCoordinates","latitude":59.954025,"longitude":30.299735}}</script>
 
-</head><body data-edition="31">
-<div class="loader" aria-hidden="true">
-<svg class="counterArt" viewBox="0 0 3200 1820" xmlns="http://www.w3.org/2000/svg">
-<defs><path id="count0" transform="translate(-6 1785) scale(1 -1)" d="M506 -16Q283 -16 161.5 109.0Q40 234 40 469V1263Q40 1511 155.5 1643.5Q271 1776 506 1776Q742 1776 857.0 1643.5Q972 1511 972 1263V469Q972 234 851.0 109.0Q730 -16 506 -16ZM506 308Q547 308 570.0 345.0Q593 382 593 428V1297Q593 1359 579.5 1405.5Q566 1452 506 1452Q446 1452 432.5 1405.5Q419 1359 419 1297V428Q419 382 442.5 345.0Q466 308 506 308Z"/><path id="count1" transform="translate(180 1785) scale(1 -1)" d="M243 0V1356Q207 1313 144.0 1286.5Q81 1260 25 1260V1541Q78 1549 139.0 1575.5Q200 1602 252.5 1648.5Q305 1695 333 1761H616V0Z"/><path id="count2" transform="translate(-22 1785) scale(1 -1)" d="M62 0V84Q62 215 102.5 319.5Q143 424 207.0 513.5Q271 603 342 689Q411 773 473.5 861.5Q536 950 575.5 1053.5Q615 1157 615 1286Q615 1348 596.5 1392.5Q578 1437 520 1437Q432 1437 432 1280V1065H62Q61 1088 59.5 1117.0Q58 1146 58 1173Q58 1363 98.0 1495.5Q138 1628 239.5 1697.5Q341 1767 525 1767Q744 1767 865.5 1644.0Q987 1521 987 1293Q987 1138 947.0 1021.5Q907 905 841.0 809.5Q775 714 696 619Q640 552 587.5 482.0Q535 412 495 332H975V0Z"/><path id="count3" transform="translate(0 1785) scale(1 -1)" d="M484 -20Q251 -20 145.0 103.0Q39 226 39 474V658H400V473Q400 403 417.5 354.5Q435 306 496 306Q558 306 575.0 358.5Q592 411 592 530V574Q592 665 561.5 733.0Q531 801 442 801Q431 801 422.5 800.5Q414 800 408 799V1115Q499 1115 547.0 1155.5Q595 1196 595 1291Q595 1440 509 1440Q453 1440 433.5 1396.5Q414 1353 414 1286V1233H50Q49 1245 48.5 1262.0Q48 1279 48 1295Q48 1537 161.0 1650.0Q274 1763 507 1763Q957 1763 957 1295Q957 1165 922.0 1080.5Q887 996 792 962Q867 926 903.0 870.0Q939 814 950.0 731.0Q961 648 961 530Q961 266 850.5 123.0Q740 -20 484 -20Z"/><path id="count4" transform="translate(-5 1785) scale(1 -1)" d="M540 -1V278H18V553L351 1761H899V572H993V278H899V-1ZM332 572H540V1459Z"/><path id="count5" transform="translate(-11 1785) scale(1 -1)" d="M506 -25Q303 -25 174.5 75.5Q46 176 46 384V646H412V495Q412 448 417.5 404.0Q423 360 443.0 332.0Q463 304 506 304Q563 304 581.0 342.5Q599 381 599 441V787Q599 830 593.5 872.0Q588 914 569.0 942.0Q550 970 508 970Q408 970 408 825H85V1761H924V1431H419V1183Q445 1215 489.5 1239.5Q534 1264 594 1264Q714 1264 789.5 1218.0Q865 1172 905.5 1090.0Q946 1008 961.5 900.0Q977 792 977 668Q977 509 960.5 381.5Q944 254 895.5 163.0Q847 72 753.5 23.5Q660 -25 506 -25Z"/><path id="count6" transform="translate(-21 1785) scale(1 -1)" d="M529 -16Q346 -16 242.5 46.5Q139 109 96.5 235.0Q54 361 54 549V1025Q54 1208 69.5 1348.0Q85 1488 134.0 1583.0Q183 1678 280.0 1727.0Q377 1776 539 1776Q650 1776 746.0 1737.5Q842 1699 901.0 1622.5Q960 1546 960 1431V1241H621V1277Q621 1321 616.5 1365.0Q612 1409 594.0 1438.0Q576 1467 533 1467Q474 1467 451.0 1434.5Q428 1402 428 1341V988Q453 1035 503.0 1063.5Q553 1092 625 1092Q771 1092 849.5 1033.5Q928 975 958.0 859.0Q988 743 988 569Q988 393 945.0 261.5Q902 130 801.5 57.0Q701 -16 529 -16ZM516 308Q578 308 590.0 360.5Q602 413 602 495V637Q602 781 521 781Q428 781 428 656V438Q428 308 516 308Z"/><path id="count7" transform="translate(-14 1785) scale(1 -1)" d="M145 1Q161 247 214.0 461.0Q267 675 336.0 859.5Q405 1044 469 1198L567 1435H70V1761H958V1569Q958 1463 923.0 1355.0Q888 1247 831 1117Q707 835 633.5 555.5Q560 276 543 1Z"/><path id="count8" transform="translate(-6 1785) scale(1 -1)" d="M506 -19Q258 -19 152.0 123.0Q46 265 46 525V642Q46 776 78.0 859.0Q110 942 196 986Q115 1019 81.0 1096.5Q47 1174 47 1289V1335Q47 1569 164.5 1675.5Q282 1782 506 1782Q736 1782 850.0 1672.5Q964 1563 964 1321Q964 1194 934.0 1108.0Q904 1022 815 984Q910 935 938.0 855.5Q966 776 966 642V525Q966 265 860.0 123.0Q754 -19 506 -19ZM506 1134Q599 1134 599 1302Q599 1358 579.5 1408.0Q560 1458 506 1458Q452 1458 432.5 1408.0Q413 1358 413 1302Q413 1134 506 1134ZM506 329Q602 329 602 484V645Q602 725 580.5 770.0Q559 815 506 815Q451 815 431.0 770.0Q411 725 411 645V484Q411 329 506 329Z"/><path id="count9" transform="translate(-21 1785) scale(1 -1)" d="M503 -16Q392 -16 296.0 22.5Q200 61 141.0 138.0Q82 215 82 329V519H421V483Q421 439 425.5 395.0Q430 351 448.5 322.0Q467 293 509 293Q568 293 591.0 325.5Q614 358 614 419V772Q589 726 539.0 697.0Q489 668 417 668Q272 668 193.0 726.5Q114 785 84.0 901.0Q54 1017 54 1191Q54 1367 97.0 1498.5Q140 1630 240.5 1703.0Q341 1776 513 1776Q697 1776 800.0 1713.5Q903 1651 945.5 1525.5Q988 1400 988 1211V735Q988 552 972.5 412.0Q957 272 908.0 177.0Q859 82 762.0 33.0Q665 -16 503 -16ZM521 979Q614 979 614 1104V1322Q614 1452 526 1452Q464 1452 452.0 1399.5Q440 1347 440 1265V1123Q440 979 521 979Z"/><g id="numberRun"><use href="#count0"/><use x="1100" href="#count0"/><use x="2200" href="#count0"/></g>
-<mask id="numberCut" maskUnits="userSpaceOnUse" x="-4800" y="-6500" width="12800" height="14820">
-<rect x="-4800" y="-6500" width="12800" height="14820" fill="white"/><g class="rush" fill="black"><use href="#count8"/><use x="1100" href="#count1"/><use x="2200" href="#count2"/></g></mask></defs>
-<rect x="-4800" y="-6500" width="12800" height="14820" class="cutout" fill="black" mask="url(#numberCut)"/>
-<g class="rush"><use class="paper" href="#numberRun" fill="#f5f4f0"/></g>
-</svg><span class="counterTitle">MEN'S TERRITORY</span></div>
+</head><body data-edition="32">
+<div class="loader" aria-hidden="true"><span class="assembly">
+<img class="upper" src="logo.svg" fetchpriority="high" alt="">
+<img class="lower" src="logo.svg" fetchpriority="high" alt="">
+<img class="blade" src="logo.svg" fetchpriority="high" alt="">
+<img class="intact" src="logo.svg" fetchpriority="high" alt="">
+</span></div>
 <header><a href="#home" aria-label="На главную"><img class="logo" src="logo.svg" alt="Men's Territory"></a>
 <nav><a href="#culture">THE CULTURE</a><a href="#price">PRICE LIST</a><a href="#crew">THE CREW</a><a href="#lookbook">LOOKBOOK</a><a href="#spot">THE SPOT</a><a href="#contacts">CONTACTS</a></nav>
 <button id="night" aria-pressed="false" title="Ночной режим">NIGHT</button><a href="#radio" class="radio"><svg viewBox="0 0 25 22" width="25" stroke="currentColor" stroke-width="2"><path d="M2 8v6m4-10v14m4-17v20m4-15v10m4-13v16m4-11v6"/></svg> RADIO</a><button id="sound" aria-label="Включить музыку"></button>
@@ -440,18 +444,6 @@ const menu=$('#menu'),burger=$('#burger'),viewer=$('#viewer'),machine=$('#machin
  function onKey(e){if(e.key==='Escape'||e.key==='Tab')dismiss()}
  if(motion.matches||(location.hash&&location.hash!=='#home'))dismiss()
  else{
-  const digits=all('#numberRun use')
-  const start=performance.now()
-  let previous='000'
-  function count(now){
-   if(splash.hidden)return
-   const progress=Math.max(0,Math.min(1,(now-start)/1800))
-   const value=String(Math.floor(812*(1-(1-progress)**1.65))).padStart(3,'0')
-   digits.forEach((digit,i)=>{if(value[i]!==previous[i])digit.setAttribute('href','#count'+value[i])})
-   previous=value
-   if(progress<1)requestAnimationFrame(count)
-  }
-  requestAnimationFrame(count)
   splash.onanimationend=e=>{if(e.target===splash&&e.animationName==='openStage')dismiss()}
   window.addEventListener('keydown',onKey)
   window.addEventListener('scroll',dismiss,{passive:true})
