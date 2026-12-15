@@ -10,7 +10,7 @@ const menu=$('#menu'),burger=$('#burger'),viewer=$('#viewer'),machine=$('#machin
  function onKey(e){if(e.key==='Escape'||e.key==='Tab')dismiss()}
  if(motion.matches||(location.hash&&location.hash!=='#home'))dismiss()
  else{
-  splash.onanimationend=e=>{if(e.animationName==='openStage')dismiss()}
+  splash.onanimationend=e=>{if(e.target===splash&&e.animationName==='openStage')dismiss()}
   window.addEventListener('keydown',onKey)
   window.addEventListener('scroll',dismiss,{passive:true})
   setTimeout(dismiss,2350)

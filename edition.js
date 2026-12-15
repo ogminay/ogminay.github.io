@@ -13,6 +13,12 @@ function allowFilm(){
 }
 if(!filmReady){
  window.addEventListener('clipper-ready',allowFilm,{once:true})
+ // Let the first image win on mobile. Never wait for video to finish the intro.
+ if(!$('.loader').hidden&&!slowLink&&!navigator.connection?.saveData&&!motion.matches){
+  const poster=machine.querySelector('img')
+  if(poster.decode)poster.decode().then(allowFilm,allowFilm)
+  else allowFilm()
+ }
  setTimeout(allowFilm,3200)
 }
 function animateFilm(){
