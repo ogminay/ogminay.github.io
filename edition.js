@@ -50,12 +50,12 @@ $('#night').onclick=()=>{
 try{if(localStorage.getItem('mtNight')==='true')nightMode(true)}catch{}
 function flash(){
  if(motion.matches||document.body.classList.contains('night'))return
- const target=viewer.open?viewer:$('.strip')
+ const target=viewer
  if(target.lastFlash&&Date.now()-target.lastFlash<800)return
  target.lastFlash=Date.now()
  target.animate([{filter:'brightness(1.7) contrast(.9)'},{filter:'brightness(1)'}],{duration:280})
 }
-$('.strip').addEventListener('scrollend',flash)
+
 const clients='https://n791190.yclients.com/company/742595/personal/select-services?o=m'
 const crew=[
  ['Фара','Премиум-барбер',4244646,'https://t.me/mensteritory/57'],

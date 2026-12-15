@@ -10,7 +10,6 @@ const menu=$('#menu'),burger=$('#burger'),viewer=$('#viewer'),machine=$('#machin
  function onKey(e){if(e.key==='Escape'||e.key==='Tab')dismiss()}
  if(motion.matches||(location.hash&&location.hash!=='#home'))dismiss()
  else{
-  splash.onclick=dismiss
   splash.onanimationend=e=>{if(e.animationName==='openStage')dismiss()}
   window.addEventListener('keydown',onKey)
   window.addEventListener('scroll',dismiss,{passive:true})
@@ -59,12 +58,12 @@ function list(){
 all('.tabs button').forEach((b,i)=>b.onclick=()=>{side=i;expanded=false;list()})
 $('#more').onclick=()=>{expanded=!expanded;list();if(!expanded)$('#price').scrollIntoView()}
 list()
-let photos,index
-function slide(delta){index=(index+delta+photos.length)%photos.length;$('#viewer img').src=photos[index]+'.webp';flash()}
+let photos,index,spotGallery
+function slide(delta){index=(index+delta+photos.length)%photos.length;$('#viewer img').src=photos[index]+'.webp';if(spotGallery&&viewer.open)flash()}
 function gallery(sel,files,label){
  files.forEach((f,i)=>{
  const b=document.createElement('button');b.innerHTML='<img loading="lazy" data-src="'+f+'.webp" alt="'+label+' '+(i+1)+'">'
- b.onclick=()=>{photos=files;index=i;slide(0);viewer.showModal()}
+ b.onclick=()=>{photos=files;spotGallery=sel==='.grid';index=i;slide(0);viewer.showModal()}
  $(sel).append(b)
  })}
 gallery('.strip',['fade',79,'crop',73,7,93,61,119,51,43,78,120,72,80],'Стрижка MEN’S TERRITORY №')
