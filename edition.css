@@ -172,3 +172,18 @@ svg.mt-icon{display:inline-block;width:1em;height:1em;flex:none;vertical-align:-
 .ticker .mt-icon{vertical-align:middle}
 .deck .mt-icon{width:18px;height:18px}
 #chain .drag .mt-icon{width:1.35em}
+
+@media(max-width:760px){
+ #gift{padding-top:62px}
+ #spot .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1.6vw,10px)}
+ #spot .grid button:first-child{grid-column:1/-1;grid-row:auto;height:auto;aspect-ratio:16/9}
+ #spot .grid button:not(:first-child){height:auto;aspect-ratio:9/16}
+ #spot .grid button{min-width:0;display:block;background:#191919}
+ #spot .grid img{display:block}
+}
+#chain,#chain *,#gift .close,#gift .close *{-webkit-tap-highlight-color:transparent}
+#chain button,#gift .close{-webkit-appearance:none;appearance:none;color:#f5f4f0;-webkit-text-fill-color:currentColor}
+#gift .close svg{stroke:currentColor}
+#chain:focus,#chain button:focus,#gift .close:focus{outline:none;box-shadow:none}
+#chain:focus-visible,#chain button:focus-visible,#gift .close:focus-visible{outline:2px solid #eee;outline-offset:2px}
+html.touch-chain #chain:focus,html.touch-chain #chain button:focus,html.touch-chain #gift .close:focus{outline:none}

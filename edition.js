@@ -84,6 +84,12 @@ all('#camera .row button').forEach((b,i)=>b.onclick=()=>{
 })
 let tap=null
 const chain=$('#chain')
+function chainInput(e){
+ document.documentElement.classList.toggle('touch-chain',e.type==='pointerdown')
+}
+document.addEventListener('pointerdown',chainInput,{capture:true,passive:true})
+document.addEventListener('keydown',chainInput,true)
+
 chain.addEventListener('pointerdown',e=>{tap=[e.clientX,e.clientY]})
 function gift(){if(!$('#promo').hidden)$('#gift').showModal()}
 chain.addEventListener('click',e=>{
