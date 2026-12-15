@@ -56,7 +56,7 @@ function flash(){
  target.animate([{filter:'brightness(1.7) contrast(.9)'},{filter:'brightness(1)'}],{duration:280})
 }
 
-const clients='https://n791190.yclients.com/company/742595/personal/select-services?o=m'
+const clients='https://n791190.yclients.com/company/742595/personal/menu?o=m'
 const crew=[
  ['Фара','Премиум-барбер',4244646,'https://t.me/mensteritory/57'],
  ['TOKYO','Топ-барбер',4112196,null],
@@ -65,9 +65,9 @@ const crew=[
 crew.forEach(([name,rank,id,work],i)=>{
  const portrait=id===2730599?'sergey.jpg':'m'+(i+1)+'.webp'
  const art=document.createElement('article')
- art.innerHTML='<button class="cover" aria-haspopup="dialog"><img loading="lazy" data-src="'+portrait+'" alt=""><strong>'+name+'</strong><span>'+rank+'</span></button><a class="link" href="'+clients+id+'" target="_blank" rel="noopener">ЗАПИСАТЬСЯ <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>'
+ art.innerHTML='<button class="cover" aria-haspopup="dialog"><img loading="lazy" data-src="'+portrait+'" alt=""><strong>'+name+'</strong><span>'+rank+'</span></button><a class="link" aria-label="Записаться к мастеру '+name+'" href="'+clients+id+'" target="_blank" rel="noopener">ЗАПИСАТЬСЯ <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>'
  art.querySelector('button').onclick=()=>{
-  $('#profile').innerHTML='<small>'+rank+'</small><h3>'+name+'</h3><img src="'+portrait+'" alt="'+name+'"><p>Мужская стрижка · '+(i?'2 000':'2 500')+' ₽<br>Стрижка и борода · '+(i?'3 200':'3 700')+' ₽</p>'+(work?'<a class="link" target="_blank" rel="noopener" href="'+work+'">РАБОТЫ МАСТЕРА <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>':'<a class="link" href="#lookbook">ОБЩИЙ ЛУКБУК <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3V21M4 13 12 21 20 13"/></svg></a>')+'<a class="cta" target="_blank" rel="noopener" href="'+clients+id+'">ЗАПИСАТЬСЯ <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>'
+  $('#profile').innerHTML='<small>'+rank+'</small><h3>'+name+'</h3><img src="'+portrait+'" alt="'+name+'"><p>Мужская стрижка · '+(i?'2 000':'2 500')+' ₽<br>Стрижка и борода · '+(i?'3 200':'3 700')+' ₽</p>'+(work?'<a class="link" target="_blank" rel="noopener" href="'+work+'">РАБОТЫ МАСТЕРА <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>':'<a class="link" href="#lookbook">ОБЩИЙ ЛУКБУК <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3V21M4 13 12 21 20 13"/></svg></a>')+'<a class="cta" target="_blank" rel="noopener" aria-label="Записаться к мастеру '+name+'" href="'+clients+id+'">ЗАПИСАТЬСЯ <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>'
   $('#portfolio').showModal()
  }
  $('#crewCovers').append(art)
@@ -159,7 +159,7 @@ function revealPicture(img){
  img.src=img.dataset.src
  img.removeAttribute('data-src')
 }
-const pictures=all('img[data-src]')
+const pictures=all('img[data-src]').filter(img=>!img.closest('.photos'))
 if('IntersectionObserver' in window && matchMedia('(max-width:760px), (pointer:coarse)').matches){
  const nearby=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){

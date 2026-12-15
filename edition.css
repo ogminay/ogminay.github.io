@@ -75,7 +75,7 @@
 .merch-head{border-top:1px solid #444;padding:14px 0}
 .merch-head h3{margin:0;font:700 clamp(20px,2.4vw,36px) Arial;letter-spacing:-.05em}
 .photos img{display:block;width:calc(50% - 6px);aspect-ratio:3/4;object-fit:cover}
-.photos>div:not([hidden]){animation:appear .38s ease-out}
+.swatches [aria-busy=true]{border-color:#888}
 #culture .swatches{display:flex;gap:16px}
 #culture .swatches button{min-height:44px}
 #culture .link{margin:12px 0 0}

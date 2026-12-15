@@ -75,9 +75,46 @@ all('#viewer button').forEach((b,i)=>b.onclick=()=>i?slide(i===1?-1:1):viewer.cl
 viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
 viewer.onkeydown=e=>{if(e.key==='ArrowRight')slide(1);if(e.key==='ArrowLeft')slide(-1)}
 
-all('.swatches button').forEach((btn,i)=>btn.onclick=()=>{
- all('.photos>div').forEach((pair,j)=>pair.hidden=i!==j)
- all('.swatches button').forEach((item,j)=>item.setAttribute('aria-pressed',j===i))
+const colors=all('.swatches button'), shirts=all('.photos>div')
+let shirtRequest=0
+function prepareShirt(img){
+ if(!img.dataset.src)return
+ img.loading='eager'
+ img.decoding='async'
+ img.src=img.dataset.src
+ img.removeAttribute('data-src')
+}
+function warmShirts(){
+ all('.photos img').forEach(img=>{
+  prepareShirt(img)
+  if(img.decode)img.decode().catch(()=>{})
+ })
+}
+if('IntersectionObserver' in window){
+ const merchObserver=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){
+   merchObserver.disconnect()
+   warmShirts()
+  }
+ },{rootMargin:'500px 0px'})
+ merchObserver.observe($('.merch-head'))
+}else warmShirts()
+colors.forEach((btn,i)=>{
+ btn.addEventListener('pointerenter',warmShirts,{once:true})
+ btn.onclick=async()=>{
+  const request=++shirtRequest
+  colors.forEach(item=>item.removeAttribute('aria-busy'))
+  const images=[...shirts[i].querySelectorAll('img')]
+  images.forEach(img=>{img.fetchPriority='high';prepareShirt(img)})
+  if(!images.every(img=>img.complete&&img.naturalWidth)){
+   btn.setAttribute('aria-busy','true')
+   await Promise.all(images.map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve()))
+   if(request!==shirtRequest)return
+   btn.removeAttribute('aria-busy')
+  }
+  shirts.forEach((pair,j)=>pair.hidden=i!==j)
+  colors.forEach((item,j)=>item.setAttribute('aria-pressed',j===i))
+ }
 })
 const tracks=[
  {
