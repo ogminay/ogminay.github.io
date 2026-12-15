@@ -7,6 +7,16 @@ const loadScript=src=>new Promise((resolve,reject)=>{
 })
 async function buffer(path){
  if(window.icedAssets)return Uint8Array.from(atob(window.icedAssets[path]),x=>x.charCodeAt(0)).buffer
+ if(window.DecompressionStream){
+  try{
+   const url=path==='studio.f16'?'light.bin':path.replace('.glb','.bin')
+   const response=await fetch(url+'?v=18',{priority:'low'})
+   if(!response.ok)throw Error(url)
+   const bytes=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+   if(bytes.byteLength<4)throw Error(url)
+   return bytes
+  }catch(e){console.warn('Using full resolution asset',path)}
+ }
  const res=await fetch(path+"?v=14")
  if(!res.ok)throw Error(path)
  return res.arrayBuffer()
@@ -67,12 +77,21 @@ function brilliant(T,env,onyx){
 }
 // Reader for the static GLB layout shipped with this site.
 function unpack(T,bytes,root,env,chain){
- const size=new DataView(bytes).getUint32(12,true)
- const doc=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,size)))
+ const view=new DataView(bytes),packed=view.getUint32(0,true)!==0x46546c67
+ const size=view.getUint32(packed?0:12,true),offset=packed?4:20
+ const doc=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,offset,size)))
  function read(id){
   const a=doc.accessors[id],v=doc.bufferViews[a.bufferView],n={VEC3:3,VEC4:4,SCALAR:1}[a.type]
   const ArrayType={5126:Float32Array,5123:Uint16Array,5125:Uint32Array}[a.componentType]
-  return new T.BufferAttribute(new ArrayType(bytes,28+size+v.byteOffset,a.count*n),n)
+  const start=(packed?4:28)+size+v.byteOffset,count=a.count*n
+  if(!a.scale16)return new T.BufferAttribute(new ArrayType(bytes,start,count),n)
+  // Two byte planes store per-axis differences. Restore 16-bit values before scaling.
+  const raw=new Uint8Array(bytes,start,count*2),previous=new Int16Array(n),out=new ArrayType(count)
+  for(let i=0;i<count;i++){
+   previous[i%n]+=raw[i]|(raw[count+i]<<8)
+   out[i]=previous[i%n]/a.scale16
+  }
+  return new T.BufferAttribute(out,n)
  }
  for(const node of doc.nodes){
   const p=doc.meshes[node.mesh].primitives[0],g=new T.BufferGeometry()
@@ -126,20 +145,21 @@ async function mount(el){
  const context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'})
  if(!context)return
  if(!runtime)runtime=Promise.all([window.THREE||loadScript('three.min.js'),location.protocol==='file:'?loadScript('offline.js'):null])
- await runtime
+ if(location.protocol==='file:')await runtime
  if(!lightData)lightData=buffer('studio.f16')
- const [glb,hdr]=await Promise.all([buffer(chain?'chain.glb':'iced-out.glb'),lightData])
+ const [glb,hdr]=await Promise.all([buffer(chain?'chain.glb':'iced-out.glb'),lightData,runtime])
  const T=THREE,renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(26,1,.04,48),root=new T.Group()
 
  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1
  scene.add(root)
- const env=new T.DataTexture(new Uint16Array(hdr),1024,512,T.RedFormat,T.HalfFloatType)
+ const width=hdr.byteLength===262144?512:1024,height=width/2
+ const env=new T.DataTexture(new Uint16Array(hdr),width,height,T.RedFormat,T.HalfFloatType)
  env.flipY=true;env.minFilter=env.magFilter=T.LinearFilter;env.needsUpdate=true
- const rgba=new Uint16Array(1024*512*4),mono=env.image.data
- for(let i=0;i<mono.length;i++){let k=i*4;const x=i%1024,y=i>>10
+ const rgba=new Uint16Array(width*height*4),mono=env.image.data
+ for(let i=0;i<mono.length;i++){let k=i*4;const x=(i%width)*1024/width,y=Math.floor(i/width)*512/height
   const panel=(y>146&&y<360&&((x>716&&x<739)||(x>780&&x<788)||(x>821&&x<865)||(x>386&&x<401)||(x>120&&x<159)))
   rgba[k]=rgba[k+1]=rgba[k+2]=panel?T.DataUtils.toHalfFloat(2.8):mono[i];rgba[k+3]=15360}
- const map=new T.DataTexture(rgba,1024,512,T.RGBAFormat,T.HalfFloatType)
+ const map=new T.DataTexture(rgba,width,height,T.RGBAFormat,T.HalfFloatType)
  map.flipY=true;map.mapping=T.EquirectangularReflectionMapping;map.minFilter=map.magFilter=T.LinearFilter;map.needsUpdate=true
  const pmrem=new T.PMREMGenerator(renderer)
  scene.environment=pmrem.fromEquirectangular(map).texture;map.dispose();pmrem.dispose()
@@ -166,7 +186,7 @@ async function mount(el){
  el.onlostpointercapture=()=>drag=false
  window.addEventListener('pointermove',e=>{if(drag){spin+=(e.clientX-last)*.024;last=e.clientX}else if(e.pointerType==='mouse'){px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5}})
  el.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){skip();e.preventDefault();spin+=e.key==='ArrowRight'?.45:-.45}}
- function resize(){renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<761?1.55:2,1380/el.clientWidth));renderer.setSize(el.clientWidth,el.clientHeight,false)}
+ function resize(){renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<761?1.5:2,1380/el.clientWidth));renderer.setSize(el.clientWidth,el.clientHeight,false)}
  resize();window.addEventListener('resize',resize)
  const smooth=x=>x*x*(3-2*x)
  const clamp=x=>Math.max(0,Math.min(x,1))
@@ -178,7 +198,7 @@ async function mount(el){
   queue()
   if(time-prev<(innerWidth<761?32:15))return
   const dt=Math.min(.09,(time-prev)/1000);prev=time
-  if(start===null)start=time+530
+  if(start===null)start=time>2600?-5000:Math.max(time,530)
   if(scrollY>3||chain)skip()
   const t=time*.001,elapsed=(time-start)*.001,mobile=innerWidth<761
   let zoom=smooth(clamp(elapsed/.72))*(1-smooth(clamp((elapsed-.72)/1.44)))
@@ -226,6 +246,6 @@ const lazy=new IntersectionObserver(entries=>{
   lazy.unobserve(entry.target)
   requestAnimationFrame(()=>mount(entry.target).catch(console.warn))
  }
-},{rootMargin:'100px 0px'})
+},{rootMargin:'0px 0px -3% 0px'})
 document.querySelectorAll('#machine,#chain').forEach(el=>lazy.observe(el))
 })()

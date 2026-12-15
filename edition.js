@@ -1,10 +1,10 @@
 const film=$('#film'),filmControl=$('#filmControl')
-let filmStopped=false,filmVisible=true
+let filmStopped=false,filmVisible=false
 function animateFilm(){
  const show=filmVisible&&!document.hidden&&!motion.matches&&!navigator.connection?.saveData
  filmControl.hidden=!show
  if(show&&!filmStopped){
-  if(!film.src)film.src='film.mp4'
+  if(!film.src)film.src=matchMedia('(max-width:760px) and (orientation:portrait)').matches?'mobile.mp4':'desktop.mp4'
   film.play().catch(()=>{film.classList.remove('moving')})
  }else film.pause()
 }

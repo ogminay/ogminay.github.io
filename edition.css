@@ -1,5 +1,5 @@
-.loader{animation:out .45s .87s both}
-.loader img{width:clamp(155px,17vw,310px);animation:chrome 1.26s both}
+.loader{animation:out .23s .32s both}
+.loader img{width:clamp(155px,17vw,310px);animation:chrome .55s both}
 @keyframes chrome{0%{opacity:0;transform:scale(.88);filter:brightness(.08)}40%{opacity:1;filter:brightness(.52) drop-shadow(0 0 5px #aaa4)}62%{filter:brightness(1.7) drop-shadow(0 0 22px #fff5)}100%{transform:scale(1.03);filter:brightness(.93)}}
 #night{font:700 11px Arial;letter-spacing:.13em;border-bottom:1px solid #888;padding:9px 0;margin:0 24px 0 0}
 #night[aria-pressed=true]{color:white;border-color:white}
