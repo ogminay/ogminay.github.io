@@ -3,10 +3,329 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MEN'S TERRITORY®︎ — барбершоп в Санкт-Петербурге</title>
 <meta name="description" content="Мужские и детские стрижки, оформление бороды и бритьё на Съезжинской, 19. Цены, работы барберов и онлайн-запись в Men's Territory. Ежедневно с 10 до 21.">
-<meta name="theme-color" content="#0b0b0b"><link rel="icon" href="logo.svg"><link rel="preload" href="display.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="style.css?v=21">
+<meta name="theme-color" content="#0b0b0b"><link rel="icon" href="logo.svg"><link rel="preload" href="clipper.webp?v=15" as="image" fetchpriority="high"><style>@font-face{font-family:Hours;src:url(hours.ttf);font-weight:900;font-display:swap}
+@font-face{font-family:Anton;src:url(display.ttf);font-display:swap}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px;--pad:5vw;--bar:clamp(50px,7svh,78px);--hero:max(630px,100svh - var(--bar));--size:min(49vw,81svh);--white:#f5f4f0}
+body{margin:0;color:var(--white);background:#0b0b0b;font:16px Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer}button{font:inherit;background:none;padding:0;border:none}button:hover,a:hover{opacity:.72}
+.loader{position:fixed;inset:0;display:grid;place-items:center;background:#090909;z-index:20;animation:out .36s .44s both;pointer-events:none}.loader img{width:160px;animation:pulse .55s both}@keyframes pulse{from{transform:scale(.7);opacity:0}}@keyframes out{to{opacity:0;visibility:hidden}}
+header,nav,.bottom,.bottom a,.radio,.row,.end,.cta,.tag,.drag,.tabs{display:flex;align-items:center}
+header,.bottom,.row,.end,.cta{justify-content:space-between}
+header{height:88px;padding:0 var(--pad);position:fixed;inset:0 0 auto;z-index:8;border-bottom:1px solid #ffffff36;transition:.3s;background:#0003}header.solid{height:70px;background:#0b0b0b}
+.logo{display:block;width:83px;filter:drop-shadow(0 1px 3px #0007)}nav{gap:clamp(18px,2.4vw,48px);margin:auto}header,.bottom,.tag,.drag,small,.link,.tabs,.end,.note{font:bold 12px Arial;letter-spacing:.07em}
+.radio{gap:10px}#burger{margin-left:34px;width:33px;padding:12px 0}#burger i{display:block;height:2px;background:currentColor;margin:7px 0}
+.opening,#home,#book{position:relative;isolation:isolate}#home{height:var(--hero);display:flex;align-items:center;padding:56px var(--pad) 0;background:black;overflow:hidden}
+.bg{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:-2;opacity:.38;filter:contrast(1.23);object-position:center 55%}
+#home:before,#book:before{content:'';position:absolute;inset:0;background:url(grain.png);opacity:.095;pointer-events:none;z-index:-1}
+.intro{position:relative;z-index:2;pointer-events:none}.intro a{pointer-events:auto}
+.tag{gap:14px;letter-spacing:.19em;font-size:12px}.tag span{width:42px;height:2px;background:white}
+h1,h2{font:400 min(13.45vw,19svh) / .99 Anton,Impact,sans-serif;letter-spacing:-.032em;margin:.16em 0;position:relative}
+h1{margin-left:-.018em}sup{font:bold .28em Arial;vertical-align:top;display:inline-block;margin:.07em 0 0 .11em}
+.intro p{font-size:clamp(14px,1.38vw,24px);font-weight:bold;letter-spacing:.045em;margin:3.3svh 0}
+.cta{width:clamp(225px,18vw,315px);height:clamp(55px,7.3svh,78px);background:var(--white);color:black;padding:0 25px;font:bold 16px Arial;letter-spacing:.035em;transition:.25s}.cta:hover{opacity:1;transform:translateY(-3px);background:#ccc}
+.bottom{position:absolute;bottom:3.6svh;left:var(--pad);right:var(--pad);font-size:11px;letter-spacing:.1em;z-index:3;pointer-events:none}.bottom a{gap:10px;pointer-events:auto}b{color:#999}
+#machine{position:absolute;width:var(--size);height:var(--size);left:74%;top:calc(var(--hero)/2 + 17px);transform:translate(-50%,-50%);z-index:1;cursor:grab;touch-action:pan-y;clip-path:polygon(55% 0,95% 0,95% 42%,65% 100%,8% 100%,8% 55%);user-select:none}
+#machine:active{cursor:grabbing}#machine img,#machine canvas{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}#machine:not(.live){pointer-events:none}#machine.live img,#machine:not(.live) .drag{display:none}.drag{position:absolute;bottom:2%;left:50%;gap:10px;white-space:nowrap;font-size:11px;transform:translateX(-22%)}
+.opening{overflow:clip}.ticker{height:var(--bar);display:flex;align-items:center;overflow:hidden;background:var(--white);color:#090909;position:relative;z-index:2}
+.ticker div{flex:none;font:400 clamp(24px,2.35vw,51px) Anton;animation:move 23s linear infinite;white-space:nowrap;display:flex;align-items:center}.ticker i{font:1.13em Arial;margin:0 3vw}@keyframes move{to{transform:translateX(-100%)}}
+.block{padding:7vw var(--pad);border-top:1px solid #444}small{display:block;color:#aaa;margin-bottom:26px}.light{background:#e8e7e3;color:#101010}.light small{color:#555}h2{font-size:clamp(60px,9vw,180px);margin:0 0 4vw}.appear{animation:appear .72s ease-out}@keyframes appear{from{opacity:0;transform:translateY(25px)}}
+#culture{min-height:75svh;display:flex;flex-direction:column;justify-content:center;align-items:start}#culture p{max-width:52%;font-size:clamp(20px,2.45vw,50px);margin:0 0 1em;letter-spacing:-.035em}
+.link{display:inline-block;border-bottom:1px solid;padding:10px 0;margin-top:18px}
+.tabs{gap:8px;margin-bottom:24px}.tabs button{border:1px solid;padding:14px}.tabs [aria-pressed=true]{background:black;color:white;border-color:black}
+.track,#artists a,#beats button{display:flex;width:100%;align-items:center;gap:2vw;padding:19px 0;border-top:1px solid #888;text-align:left;font-size:clamp(17px,1.85vw,38px)}.track em,#artists em,.track span,.note{font:13px monospace;letter-spacing:.04em}.track span{margin-left:auto;white-space:nowrap}.track strong{min-width:6em;text-align:right;white-space:nowrap}
+.split{display:grid;grid-template-columns:42% 1fr;gap:8vw;align-items:center}.split>img{width:100%;max-height:70vh;object-fit:cover}#artists img,#artists i{width:88px;height:88px;display:grid;place-items:center;background:#222;font:55px Anton}#artists strong{font-size:clamp(22px,3vw,60px);text-transform:uppercase;letter-spacing:-.035em}#artists em{display:block;margin-top:6px;color:#ccc}#artists span,#beats span{margin-left:auto}
+.row button,#viewer button{font-size:32px;width:58px;height:55px;border:1px solid #777}.row{align-items:flex-start}
+.strip{display:flex;overflow:auto;scroll-snap-type:x mandatory;gap:1.6vw;margin:0 calc(-1*var(--pad));padding:0 var(--pad) 24px;scroll-padding:var(--pad);scrollbar-width:thin;scrollbar-color:#777 #111}
+.strip button,.grid button{overflow:hidden;scroll-snap-align:start;flex:none;width:27vw;height:37vw}.strip img,.grid img{height:100%;width:100%;object-fit:cover;transition:transform .65s}.strip button:hover,.grid button:hover{opacity:1}.strip button:hover img,.grid button:hover img{transform:scale(1.06)}
+.grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1vw}.grid button{width:100%;height:35vw}.grid button:first-child{grid-row:span 2;height:71vw}
+.vinyl{width:95%;aspect-ratio:1;border:2px solid #777;border-radius:100%;display:grid;place-items:center;overflow:hidden;background:#151515}.vinyl img{width:36%;border-radius:50%;box-shadow:0 0 0 1vw #070707,0 0 0 1.1vw #555,0 0 0 5vw #111,0 0 0 5.1vw #555,0 0 0 8vw #111,0 0 0 8.1vw #555}.playing{animation:rotate 5s linear infinite}@keyframes rotate{to{transform:rotate(360deg)}}.note{color:#bbb;line-height:1.6}
+#book{background:#000}.info{display:flex;justify-content:space-between;font-size:clamp(18px,2vw,40px);line-height:1.45}.end{margin-top:7vw;border-top:1px solid #777;padding-top:24px}footer.block{padding-bottom:32px}
+dialog{background:#101010;color:white;border:0;padding:0;max-width:100%;max-height:100%}dialog::backdrop{background:#000e}body:has(dialog[open]){overflow:hidden}#menu{margin:0 0 0 auto;padding:7svh 7vw;height:100dvh;width:min(100%,620px)}#menu a{display:block;font: min(6.6svh,12vw) / 1.36 Anton;border-bottom:1px solid #444}#menu a:hover{padding-left:12px}.close{position:absolute;right:14px;top:10px;font:38px Arial;width:44px;background:#111;z-index:1}#viewer{text-align:center}#viewer img{display:block;max-height:85svh;max-width:96vw;margin:auto}
+@media(max-width:1050px){nav{display:none}.radio{margin-left:auto}#machine{left:76%}.drag{left:45%}}
+@media(max-width:760px){
+html{--pad:5.5vw;--hero:max(670px,100svh - 48px);--bar:48px;--size:min(88vw,43svh)}
+header,header.solid{height:66px}.logo{width:68px}.radio{font-size:11px}#burger{margin-left:24px}
+#home{align-items:flex-start;padding-top:max(90px,11.9svh)}.tag{font-size:10px}.tag span{width:28px}h1{font-size:min(21.3vw,11.3svh);margin:.23em 0}.intro p{font-size:clamp(12px,3.55vw,18px);margin:18px 0}.cta{width:185px;height:48px;padding:0 14px;font-size:13px}.cta svg{width:20px}
+#machine{top:calc(var(--hero) - var(--size)/2 - 30px);left:62%}.drag{bottom:6%;left:52%;font-size:9px;gap:5px}.drag svg{width:28px}.bottom{bottom:18px;font-size:9px}.bottom a{gap:6px}.bottom .scroll{display:none}
+.ticker i{margin:0 22px}.block{padding:66px var(--pad)}#culture{min-height:0}#culture p{max-width:100%}.tabs{font-size:10px}.tabs button{padding:12px 8px}h2{margin-bottom:28px;font-size:14vw}
+.track{font-size:15px;gap:10px}.track span{display:none}.track strong{margin-left:auto;min-width:4.7em}.split{grid-template-columns:100%}.split>img{height:86vw}#artists img,#artists i{width:70px;height:70px}#artists a{gap:18px}
+.row button{width:36px;height:40px;font-size:21px}.strip button{width:70vw;height:95vw}.strip{gap:12px}.grid{grid-template-columns:1fr 1fr}.grid button:first-child{grid-column:span 2;height:83vw}.grid button{height:54vw}.info{display:grid;gap:25px}.vinyl{width:60%;margin:auto}.end{font-size:10px}footer.block{padding-bottom:25px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}.loader{display:none}}
+#machine{clip-path:none;pointer-events:none}
+#machine.live canvas{pointer-events:auto;clip-path:inset(0 13%);touch-action:pan-y}
+.drag{left:52%;transform:translateX(-22%)}
+#home .bg{opacity:.31}
+@media(min-width:761px) and (max-aspect-ratio:1/1){html{--size:57vw}#machine{left:77%}.drag{bottom:0;left:40%}}
+@media(max-width:760px){html{--size:min(103vw,47svh)}#machine{left:58%;top:calc(var(--hero) - var(--size)/2 - 36px)}.drag{bottom:4%;left:56%}}
+@media(max-height:700px) and (max-width:760px){html{--size:43svh}#machine{left:61%}}
+@media(min-width:761px) and (max-height:690px){h1{font-size:min(13vw,120px)}}
+#machine.live canvas{clip-path:inset(0 11%);mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)}
+#machine.macro .drag{opacity:0}
+.drag{transition:opacity .25s}
+#machine .drag{left:50%;bottom:1%;transform:translateX(-42%);pointer-events:none}
+#machine.live #enlarge{pointer-events:auto;font:inherit;letter-spacing:inherit;padding:9px 5px;text-decoration:underline;text-underline-offset:4px}
+#machine.macro .drag{opacity:0}
+#machine.inspecting .drag{opacity:1;background:#0b0b0b;padding:0 12px}
+#machine.macro canvas{mask-image:radial-gradient(ellipse closest-side,#000 63%,transparent 99%);clip-path:none}
+@media(max-width:760px){#machine .drag{bottom:1%;left:47%}}
+#home .bg{opacity:.48;object-position:center}
+#culture p{line-height:1.13;text-wrap:pretty}
+#culture p+p{font:400 clamp(18px,1.66vw,28px)/1.38 Arial;letter-spacing:-.015em;color:#d4d4d4;max-width:min(47%,32em)}
+#crew .split>img{object-position:center 41%}
+#spot .grid{grid-template-columns:repeat(4,1fr)}
+#spot .grid button:first-child{grid-row:auto;grid-column:1/-1;height:42vw}
+#spot .grid button:not(:first-child){height:34vw}
+#book .bg{object-position:50% 40%;opacity:.48}
+#promo{font-size:clamp(18px,1.8vw,28px);line-height:1.5;margin:0 0 30px}
+#promo span{font-size:.72em;color:#ddd}
+.reel{display:flex;align-items:center;gap:22px;border-top:1px solid #888;padding-top:24px;font-size:clamp(15px,1.45vw,24px)}
+.reel img{width:24%;aspect-ratio:4/5;object-fit:cover}
+.reel small{margin-bottom:12px}.reel .link{margin-top:5px}
+@media(max-width:760px){#culture p+p{max-width:100%}#home .bg{opacity:.38}#spot .grid{grid-template-columns:repeat(2,1fr)}#spot .grid button:first-child{height:51vw}#spot .grid button:not(:first-child){height:72vw}.reel img{width:30%}.reel small{font-size:10px}.intro p{font-size:min(3.52vw,17px)}}
+.ticker span{font:900 1.12em/1 Hours,Arial,sans-serif;letter-spacing:-.025em;transform:scaleX(.84);margin:0 -.68em;-webkit-text-stroke:.036em currentColor}
+.merch,.release,.swatches,.song{display:flex;align-items:center}
+.merch{gap:3vw;position:relative;z-index:2;width:56%}
+.tee{position:relative;flex:0 0 49%;aspect-ratio:4/5;overflow:hidden}
+.tee img{position:absolute;width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform .65s}
+.tee img+img{opacity:0;transform:scale(1.05)}
+.tee.white img:first-child{opacity:0}
+.tee.white img+img{opacity:1;transform:none}
+.fit h3,.release h3{margin:0;font:400 clamp(38px,4vw,82px)/1.04 Anton;letter-spacing:-.025em}
+.fit>span{display:block;color:#ccc;margin:18px 0;line-height:1.35}
+.swatches{gap:16px}.swatches button{display:flex;align-items:center;gap:7px;padding:10px 0;border-bottom:1px solid transparent;font-size:14px}
+.swatches button:before{content:'';width:14px;height:14px;border:1px solid #aaa;background:black}
+.swatches button+button:before{background:white}
+.swatches [aria-pressed=true]{border-color:white}
+#spot .grid{grid-template-columns:repeat(3,1fr)}
+#spot .grid button:not(:first-child){height:43vw}
+.release{justify-content:space-between;align-items:end;gap:12px}
+.release .link{margin:0}
+#radio .split{align-items:start;gap:6vw}
+.vinyl{position:sticky;top:17vh;animation:rotate 9s linear infinite paused}
+.vinyl.playing{animation-play-state:running}
+.song{border-top:1px solid #555}
+#beats button{position:relative;border:0;padding:16px 0;gap:16px;font-size:clamp(16px,1.48vw,25px)}
+.song button:after{content:'';position:absolute;bottom:0;left:0;height:2px;background:#fff;width:0}
+.song button[aria-pressed=true]:after{width:var(--pos,0%);transition:width .25s linear}
+.song em{color:#999;font:12px monospace}
+.song i{margin-left:auto;font:14px Arial}
+.song strong{font-weight:500;letter-spacing:-.02em}
+.song a{padding:10px 2px 10px 24px;font-size:20px}
+#feedback:not(:empty){padding:12px 0;color:#ddd;line-height:1.4}
+.reel{margin-top:24px}
+@media(max-width:900px){.merch{width:62%}.swatches{gap:10px}.swatches button{font-size:13px}.fit h3{font-size:34px}}
+@media(max-width:760px){.merch{width:100%;gap:5vw}.tee{flex-basis:46%;aspect-ratio:2/3}.fit h3{font-size:8vw}.fit>span{font-size:14px;margin:12px 0}.fit .link{font-size:10px;margin-top:8px}.swatches button{font-size:12px}.swatches button:before{width:10px;height:10px}.vinyl{position:relative;top:0;width:54%}#spot .grid button:not(:first-child){height:48vw}.song a{padding-left:18px}}
+@media(max-width:365px){.swatches{display:grid;gap:0}.swatches button{padding:6px 0}.tee{aspect-ratio:9/16}}
+#sound{display:grid;place-items:center;min-width:40px;height:44px;font:700 14px Arial;margin-left:4px}
+#sound+#burger{margin-left:15px}
+@media(max-width:760px){#sound+#burger{margin-left:6px}}
+#culture{position:relative}
+#chain{position:absolute;right:1%;width:43%;top:52%;transform:translateY(-50%);aspect-ratio:1;cursor:grab;user-select:none;touch-action:pan-y}
+#chain canvas,#chain img{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+#chain.live img,#chain:not(.live) .drag{display:none}
+#chain:active{cursor:grabbing}
+#chain .drag{position:absolute;top:97%;left:50%;bottom:auto;transform:translateX(-50%);width:max-content;white-space:nowrap;gap:12px}
+#chain .zoom{font:inherit;text-decoration:underline;text-underline-offset:4px;padding:12px 3px}
+#chain.macro canvas{mask-image:linear-gradient(transparent,black 16%,black 84%,transparent)}
+@media(max-width:900px){#chain{width:39%}}
+@media(max-width:760px){#chain{position:relative;inset:auto;transform:none;width:min(94%,450px);margin:26px auto 10px}#chain .drag{font-size:11px}}
+#chain canvas,#chain img{mask-image:linear-gradient(transparent,#000 13%)}
+@media(max-width:760px){#culture .merch{order:1}#chain{margin:0 auto 62px;width:min(94%,400px)}#culture{padding-top:42px}}
+.loader{animation:out .23s .32s both}
+.loader img{width:clamp(155px,17vw,310px);animation:chrome .55s both}
+@keyframes chrome{0%{opacity:0;transform:scale(.88);filter:brightness(.08)}40%{opacity:1;filter:brightness(.52) drop-shadow(0 0 5px #aaa4)}62%{filter:brightness(1.7) drop-shadow(0 0 22px #fff5)}100%{transform:scale(1.03);filter:brightness(.93)}}
+#night{font:700 11px Arial;letter-spacing:.13em;border-bottom:1px solid #888;padding:9px 0;margin:0 24px 0 0}
+#night[aria-pressed=true]{color:white;border-color:white}
+#film{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2);opacity:0;transition:opacity 1s}
+#home:has(.moving) picture img{opacity:.08}
+#home #film.moving{opacity:.44}
+#filmControl{position:absolute;right:var(--pad);top:108px;padding:8px;z-index:4;font-size:13px;border:1px solid #fff7;width:34px}
+.night #home #film.moving{opacity:.36}
+.night #home picture img,.night #home:has(.moving) picture img{opacity:0}
+.night #home{background:#000 url(noir.webp) center 38%/cover}
+.night #home:not(:has(.moving)):after{content:'';position:absolute;inset:0;background:#0007;z-index:-2}
+.night #home:has(.moving){background:#000}
+.night .light{background:#151515;color:#efefef}
+.night .tabs [aria-pressed=true]{background:white;color:black}
+.night .light small{color:#bbb}
+.night .ticker{background:#111;color:#eee;border-block:1px solid #555}
+.night .grid img,.night .strip img{filter:brightness(.78) contrast(1.3)}
+#menu a{font-size:min(5.9svh,11vw)}
+.merch .tee{background:#202020}
+.fit .link{margin-top:10px;font-size:11px}
+.pop label{display:block;color:#bbb;font:14px Arial;margin:12px 0}
+.pop select,.pop input{display:block;width:100%;font:500 18px Arial;border:none;border-bottom:1px solid #777;color:white;background:#151515;border-radius:0;padding:10px 0;min-height:44px;color-scheme:dark}
+.pop{background:#151515;width:min(460px,94vw);padding:48px 30px 32px;overflow:auto;max-height:92svh}
+.pop h2{font-size:82px;margin:25px 0}
+.pop p{line-height:1.5;color:#ddd}
+.pop .cta{margin-top:20px;border:none}
+#profile img{width:100px;height:100px}
+#profile h3{margin:0 0 20px;font:bold clamp(36px,5.3vw,94px)/1 Arial;letter-spacing:-.05em}
+.frames{display:flex;gap:18px;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:15px 0 24px}
+.frames button{scroll-snap-align:start;flex:none;width:min(37vw,530px);background:#e8e7e2;color:#111;padding:12px;position:relative}
+.frames img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.3);transition:filter .25s}
+.frames button:hover{opacity:1}.frames button:hover img{filter:grayscale(1)}
+.frames span{display:flex;justify-content:space-between;font:bold 13px monospace;padding-top:12px}
+.turntable{position:sticky;top:100px;text-align:center;align-self:start;min-width:0}
+.turntable .vinyl{position:relative;top:0;cursor:grab;touch-action:none;user-select:none;max-width:52vh;margin:auto;box-shadow:0 8px 40px #000b}
+.vinyl:before{content:'';position:absolute;inset:0;border-radius:50%;border:5px double #333;box-shadow:inset 0 0 0 8px #141414,inset 0 0 0 9px #393939,inset 0 0 0 13px #171717,inset 0 0 0 14px #353535}
+.vinyl.scrub{animation-play-state:paused;cursor:grabbing}
+.deck{margin:18px auto 10px;display:flex;justify-content:center;align-items:center;gap:18px}
+.deck button{border:1px solid #555;min-width:44px;height:44px}
+#playback{width:118px}
+#playing{font:bold 14px Arial;margin:15px 0}
+#seek{accent-color:white;width:84%;cursor:pointer}
+#makepass{color:white}
+@media(max-width:1180px){nav{display:none}#night{margin-left:auto}.radio{margin-left:0}}
+@media(max-width:760px){
+ #night{margin-right:15px;font-size:10px}#filmControl{top:78px}#film{object-position:center}
+ .tee{min-height:245px}.fit .link{letter-spacing:0;font-size:10px}
+ .cta{max-width:100%}
+ .frames button{width:71vw}
+ .turntable{position:static}.turntable .vinyl{width:72%}
+ #radio .split{gap:32px}
+ .pop{padding-inline:22px}
+}
+
+#crewCovers article{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #494949;padding:22px 0;gap:12px}
+#crewCovers article:last-child{border-bottom:1px solid #494949}
+.cover{display:grid;align-items:center;grid-template-columns:100px 1fr minmax(160px,24%);gap:3vw;text-align:left;flex:1}
+.cover img{width:100px;height:100px;object-fit:cover}
+.cover strong{font:900 clamp(34px,4.6vw,82px)/1 Arial;letter-spacing:-.06em;text-transform:uppercase;transition:transform .3s}
+.cover span{font:500 16px Arial;color:#ccc}
+.cover:hover{opacity:1}.cover:hover strong{transform:translateX(6px)}
+#crewCovers .link{margin:0;white-space:nowrap}
+@media(max-width:760px){
+ #crewCovers article{position:relative;padding:16px 0}
+ .cover{grid-template-columns:clamp(78px,23vw,100px) 1fr;grid-template-rows:auto auto 30px;gap:3px 18px}
+ .cover img{width:100%;height:auto;grid-row:1/4}
+ .cover strong{font-size:clamp(27px,7vw,37px)}
+ .cover span{font-size:14px}
+ #crewCovers .link{position:absolute;bottom:16px;left:calc(clamp(78px,23vw,100px) + 18px);font-size:11px;padding:8px 0 4px}
+}
+#culture .merch{display:block;width:52%;max-width:720px}
+.merch-head,.photos>div:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px}
+.merch-head{border-top:1px solid #444;padding:14px 0}
+.merch-head h3{margin:0;font:700 clamp(20px,2.4vw,36px) Arial;letter-spacing:-.05em}
+.photos img{display:block;width:calc(50% - 6px);aspect-ratio:3/4;object-fit:cover}
+.photos>div:not([hidden]){animation:appear .38s ease-out}
+#culture .swatches{display:flex;gap:16px}
+#culture .swatches button{min-height:44px}
+#culture .link{margin:12px 0 0}
+#chain .drag{font-size:clamp(10px,1vw,12px)}
+#chain canvas,#machine canvas{display:block}
+@media(max-width:760px){
+ html{--pad:5vw;--bar:42px;--hero:max(524px,100svh - var(--bar));--type:min(22vw,11.3svh);--size:min(113vw,calc(var(--hero) - 255px - 2 * var(--type)));scroll-padding-top:60px}
+ header,header.solid{height:60px;background:#090909;padding-inline:var(--pad)}
+ .logo{width:58px}#night{height:42px;margin-right:4vw;border:0}
+ #sound{width:42px;height:42px;margin:0}#sound+#burger{margin:0;width:36px;padding:5px}
+ .radio{gap:6px;min-height:44px}.radio svg{width:19px}
+ #home{padding:0;display:block}
+ #home .bottom{top:72px;bottom:auto;height:32px;font-size:clamp(9px,2.4vw,12px)}
+ #home .bottom a{min-height:40px}
+ #home .tag{display:none}
+ #filmControl{top:68px;width:40px;height:40px;border:0;font-size:14px}
+ .intro{position:absolute;inset:0 var(--pad);text-align:center}
+ #home h1{font-size:var(--type);line-height:.98;margin:111px auto 0;letter-spacing:-.035em}
+ #home h1 sup{position:absolute;margin-left:.06em;font-size:.23em}
+ #home .intro p{font-size:clamp(10px,3vw,16px);letter-spacing:.085em;margin:14px auto 0}
+ #home .cta{position:absolute;bottom:15px;left:0;width:100%;height:52px;padding:0 20px;font-size:15px}
+ #machine{left:50%;top:calc((var(--hero) + 52px + 2 * var(--type))/2)}
+ #machine .drag{transform:translateX(-50%);left:50%;bottom:-10px;font-size:10px;gap:8px;letter-spacing:.08em}
+ #machine.live #enlarge{min-height:38px}
+ #machine.live canvas{clip-path:inset(0 14%)}
+ #machine.macro canvas{clip-path:none}
+ #machine.inspecting .drag{bottom:-10px}
+ .ticker div{font-size:21px}
+ .block,#culture{padding:46px var(--pad)}
+ .block small{margin-bottom:18px;font-size:11px}
+ .block h2{margin-bottom:24px;font-size:min(14vw,88px)}
+ #culture .merch{width:100%;order:1}
+ #chain{width:min(100%,390px);margin:0 auto 54px}
+ #chain .drag{gap:10px;font-size:10px}
+ #culture .photos img{aspect-ratio:2/3}
+ #culture .swatches{gap:12px}
+ #culture .swatches button{font-size:13px}
+ .tabs{gap:6px;margin-bottom:20px}
+ .tabs button{flex:1;min-height:46px;padding:9px 3px;letter-spacing:0;font-size:clamp(10px,2.7vw,13px)}
+ .track{font-size:clamp(14px,3.8vw,18px);padding:16px 0;gap:9px;line-height:1.26}
+ .track em{font-size:11px}
+ .row>div{display:flex;flex-shrink:0}
+ .row button{width:clamp(36px,10.8vw,48px);height:44px}
+ .row h2{font-size:min(12.6vw,80px)}
+ .grid{gap:8px}
+ #spot .grid button:first-child,#spot .grid button:not(:first-child){grid-column:auto;grid-row:auto;height:56vw}
+ #radio .split>*{min-width:0}
+ .song strong{overflow-wrap:anywhere}
+ #book .cta{width:100%;max-width:420px}
+ #menu{padding:60px var(--pad) 28px}
+ #menu a{font-size:clamp(24px,5.6svh,10vw);line-height:1.42}
+ .info>div{overflow-wrap:anywhere}
+}
+@media(max-width:760px) and (max-height:530px){
+ html{--type:64px;--hero:565px}
+}
+
+@media(max-width:760px) and (max-height:620px) and (orientation:portrait){
+ #home h1{margin-top:99px}
+ #home .bottom{top:63px}#filmControl{top:60px}
+ #home .intro p{margin-top:9px}
+ #machine{top:calc((var(--hero) + 32px + 2 * var(--type))/2)}
+}
+@media(min-width:620px) and (max-height:520px) and (orientation:landscape){
+ html{--hero:max(345px,100svh - 36px);--size:min(44vw,75svh);--bar:36px}
+ header,header.solid{height:52px}.logo{width:53px}
+ #home{display:flex;padding:42px var(--pad) 0;align-items:center}
+ #home .intro{position:relative;text-align:left;inset:auto}
+ #home .bottom,#home .tag{display:none}
+ #home h1{margin:0;font-size:min(11vw,18svh)}
+ #home .intro p{font-size:11px;margin:12px 0}
+ #home .cta{position:static;width:196px;height:42px;font-size:13px}
+ #machine{top:calc(var(--hero)/2 + 19px);left:74%}
+ #filmControl{top:59px}
+ #machine .drag{bottom:-5px;font-size:9px}
+}
+.cover img[src="sergey.jpg"]{object-position:center 4%}
+#profile img[src="sergey.jpg"]{object-fit:cover;object-position:center 4%}
+
+.photos img:only-child{margin-inline:auto}
+
+/* Draw playback controls with the current text color on all platforms. */
+#sound::before,#filmControl::before,.song i::before{
+ content:"";display:block;width:11px;height:13px;background:currentColor;
+ clip-path:polygon(5% 0,100% 50%,5% 100%);margin:auto
+}
+#sound.pause-icon::before,#filmControl.pause-icon::before,.song [aria-pressed=true] i::before{
+ clip-path:polygon(0 0,32% 0,32% 100%,68% 100%,68% 0,100% 0,100% 100%,0 100%)
+}
+svg.mt-icon{display:inline-block;width:1em;height:1em;flex:none;vertical-align:-.135em;pointer-events:none}
+.row button .mt-icon,#viewer button .mt-icon,.close .mt-icon{width:22px;height:22px;vertical-align:middle}
+.close{display:grid;place-items:center;height:44px}
+#viewer .close{display:grid;place-items:center}
+.ticker .mt-icon{vertical-align:middle}
+.deck .mt-icon{width:18px;height:18px}
+#chain .drag .mt-icon{width:1.35em}
+
+@font-face{font-family:Cover;src:url(data:font/ttf;base64,AAEAAAARAQAABAAQR0RFRgARAAoAABiQAAAAFkdQT1Mr8ySVAAAYqAAAAHRHU1VCuPq49AAAGRwAAAAqT1MvMpy7jHIAAAXoAAAAYGNtYXAA9gGwAAAGSAAAAGRjdnQgPPN8qQAAFZwAAAC+ZnBnbWIvBYAAAAasAAAODGdhc3AAAAAQAAAYiAAAAAhnbHlmwrgo9QAAARwAAAQCaGVhZCBt6rIAAAVcAAAANmhoZWESrgW0AAAFxAAAACRobXR4KMQCdQAABZQAAAAwbG9jYQcLBc8AAAVAAAAAGm1heHABcQ8nAAAFIAAAACBuYW1lLRhHYwAAFlwAAAIMcG9zdP7QAGYAABhoAAAAIHByZXBVwLKwAAAUuAAAAOEAAQBOAAADJQbgAAsAL0AsAAIAAwQCA2cAAQEAXwAAAD1NAAQEBV8GAQUFPgVOAAAACwALEREREREHChsrMxEhESERIREhESERTgLA/qYBTP60AXEG4P6s/qn+tf5t/qkAAQA+AAABkgbgAAMAGUAWAAAAPU0CAQEBPgFOAAAAAwADEQMKFyszESERPgFUBuD5IAABAE4AAAWqBuAADAAnQCQLCAMDAgABTAEBAAA9TQUEAwMCAj4CTgAAAAwADBIREhEGChorMxEhExMhESERAyEDEU4CGJSTAh3+vsr+xNYG4PvPBDH5IAT0+wwE9PsMAAABAE4AAAOuBuAACQAkQCEIAwICAAFMAQEAAD1NBAMCAgI+Ak4AAAAJAAkREhEFChkrMxEhExEhESEDEU4BaqIBVP6osAbg/LUDS/kgA3D8kAAAAgBA//ADpAbwAA0AGAAtQCoAAwMBYQABAUNNBQECAgBhBAEAAEQATg8OAQAUEg4YDxgIBgANAQ0GChYrBSImNRE0NjMyFhURFAYDMjURNCMiFREUFgHy09/d1dXd39BQTlgoEP/xA0Ti6uri/Lzx/wFEmwNbgoX8plJHAAIATgAAA6oG4AATABsAM0AwCQECBAFMAAQAAgEEAmkABQUAXwAAAD1NBgMCAQE+AU4AABsZFhQAEwATExohBwoZKzMRITIWFhUUBgcWFhURIRE0JiMREzMyNTQmIyNOAhyHii9JZVND/qU/RgJVSSAsUgbge92VkKwhEYNo/WYCsU0l/N0EVJ9nQAAAAQAq//ADigbwACsAakuwDVBYQCQABAUBBQRyAAECBQECfgAFBQNhAAMDQ00AAgIAYgYBAABEAE4bQCUABAUBBQQBgAABAgUBAn4ABQUDYQADA0NNAAICAGIGAQAARABOWUATAQAfHRoZFxUKCAUEACsBKwcKFisFIiYRNSEVFBYzMjY1NCYmJycmNTQ2MzISESE1NCYjIgYVFBYXFx4CFRQCAfDx1QFcJS4wJSBPRp6x0cbyy/6aKSMqJyg7yz1mPrcQ8AEGrNw9RThAUW1jQpan1+Hs/v7++XkkKC8lJVY4wzqBq3v4/ucAAQAUAAADFgbgAAcAIUAeAgEAAAFfAAEBPU0EAQMDPgNOAAAABwAHERERBQoZKzMRIxEhESMR5dEDAtEFjgFS/q76cgABAAoAAAOHBuAACAAjQCAHBAEDAgABTAEBAAA9TQMBAgI+Ak4AAAAIAAgSEgQKGCshEQEhExMhAREBI/7nAV1iYgFc/ugCQwSd/awCVPtj/b0AAQApBGQBiQbgAAMAGUAWAgEBAQBfAAAAPQFOAAAAAwADEQMKFysTAyEDjWQBYEwEZAJ8/YQAAAABAAAADABYAAcAYAAFAAIAMABgAI0AAACXDgwABAABAAAAAAAwAEkAeQCiAOABJgGbAb0B5gIBAgEAAAABAAAAAh2ymMzY/F8PPPUADwgAAAAAANv/0roAAAAA3AesrP2V/WULrQs6AAAABgACAAAAAAAAA/4ATgNLAE4B0AA+BfgATgP8AE4D5ABAA9AATgOxACoDKgAUA5IACgG2ACkB4AAAAAEAAAlp/V4AAAvX/ZX8cgutAAEAAAAAAAAAAAAAAAAAAAAMAAQDqgGQAAUAAAUzBM0AAACaBTMEzQAAAs0AZgOEAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAG5ld3QAwAAgAFkJaf1eAAALPAKiAAAAAQAAAAAF3AbgAAAAIAADAAAAAgAAAAMAAAAUAAMAAQAAABQABABQAAAAEAAQAAMAAAAgACcARQBJAE8AVABZ//8AAAAgACcARQBJAE0AUgBZ////6//j/7z/uf+2/7T/sAABAAAAAAAAAAAAAAAAAAAAALAALCCwAFVYRVkgIEu4AA5RS7AGU1pYsDQbsChZYGYgilVYsAIlYbkIAAgAY2MjYhshIbAAWbAAQyNEsgABAENgQi2wASywIGBmLbACLCMhIyEtsAMsIGSzAxQVAEJDsBNDIGBgQrECFENCsSUDQ7ACQ1R4ILAMI7ACQ0NhZLAEUHiyAgICQ2BCsCFlHCGwAkNDsg4VAUIcILACQyNCshMBE0NgQiOwAFBYZVmyFgECQ2BCLbAELLADK7AVQ1gjISMhsBZDQyOwAFBYZVkbIGQgsMBQsAQmWrIoAQ1DRWNFsAZFWCGwAyVZUltYISMhG4pYILBQUFghsEBZGyCwOFBYIbA4WVkgsQENQ0VjRWFksChQWCGxAQ1DRWNFILAwUFghsDBZGyCwwFBYIGYgiophILAKUFhgGyCwIFBYIbAKYBsgsDZQWCGwNmAbYFlZWRuwAiWwDENjsABSWLAAS7AKUFghsAxDG0uwHlBYIbAeS2G4EABjsAxDY7gFAGJZWWRhWbABK1lZI7AAUFhlWVkgZLAWQyNCWS2wBSwgRSCwBCVhZCCwB0NQWLAHI0KwCCNCGyEhWbABYC2wBiwjISMhsAMrIGSxB2JCILAII0KwBkVYG7EBDUNFY7EBDUOwBmBFY7AFKiEgsAhDIIogirABK7EwBSWwBCZRWGBQG2FSWVgjWSFZILBAU1iwASsbIbBAWSOwAFBYZVktsAcssAlDK7IAAgBDYEItsAgssAkjQiMgsAAjQmGwAmJmsAFjsAFgsAcqLbAJLCAgRSCwDkNjuAQAYiCwAFBYsEBgWWawAWNgRLABYC2wCiyyCQ4AQ0VCKiGyAAEAQ2BCLbALLLAAQyNEsgABAENgQi2wDCwgIEUgsAErI7AAQ7AEJWAgRYojYSBkILAgUFghsAAbsDBQWLAgG7BAWVkjsABQWGVZsAMlI2FERLABYC2wDSwgIEUgsAErI7AAQ7AEJWAgRYojYSBksCRQWLAAG7BAWSOwAFBYZVmwAyUjYUREsAFgLbAOLCCwACNCsw0MAANFUFghGyMhWSohLbAPLLECAkWwZGFELbAQLLABYCAgsA9DSrAAUFggsA8jQlmwEENKsABSWCCwECNCWS2wESwgsBBiZrABYyC4BABjiiNhsBFDYCCKYCCwESNCIy2wEixLVFixBGREWSSwDWUjeC2wEyxLUVhLU1ixBGREWRshWSSwE2UjeC2wFCyxABJDVVixEhJDsAFhQrARK1mwAEOwAiVCsQ8CJUKxEAIlQrABFiMgsAMlUFixAQBDYLAEJUKKiiCKI2GwECohI7ABYSCKI2GwECohG7EBAENgsAIlQrACJWGwECohWbAPQ0ewEENHYLACYiCwAFBYsEBgWWawAWMgsA5DY7gEAGIgsABQWLBAYFlmsAFjYLEAABMjRLABQ7AAPrIBAQFDYEItsBUsALEAAkVUWLASI0IgRbAOI0KwDSOwBmBCIGC3GBgBABEAEwBCQkKKYCCwFCNCsAFhsRQIK7CLKxsiWS2wFiyxABUrLbAXLLEBFSstsBgssQIVKy2wGSyxAxUrLbAaLLEEFSstsBsssQUVKy2wHCyxBhUrLbAdLLEHFSstsB4ssQgVKy2wHyyxCRUrLbArLCMgsBBiZrABY7AGYEtUWCMgLrABXRshIVktsCwsIyCwEGJmsAFjsBZgS1RYIyAusAFxGyEhWS2wLSwjILAQYmawAWOwJmBLVFgjIC6wAXIbISFZLbAgLACwDyuxAAJFVFiwEiNCIEWwDiNCsA0jsAZgQiBgsAFhtRgYAQARAEJCimCxFAgrsIsrGyJZLbAhLLEAICstsCIssQEgKy2wIyyxAiArLbAkLLEDICstsCUssQQgKy2wJiyxBSArLbAnLLEGICstsCgssQcgKy2wKSyxCCArLbAqLLEJICstsC4sIDywAWAtsC8sIGCwGGAgQyOwAWBDsAIlYbABYLAuKiEtsDAssC8rsC8qLbAxLCAgRyAgsA5DY7gEAGIgsABQWLBAYFlmsAFjYCNhOCMgilVYIEcgILAOQ2O4BABiILAAUFiwQGBZZrABY2AjYTgbIVktsDIsALEAAkVUWLEOBkVCsAEWsDEqsQUBFUVYMFkbIlktsDMsALAPK7EAAkVUWLEOBkVCsAEWsDEqsQUBFUVYMFkbIlktsDQsIDWwAWAtsDUsALEOBkVCsAFFY7gEAGIgsABQWLBAYFlmsAFjsAErsA5DY7gEAGIgsABQWLBAYFlmsAFjsAErsAAWtAAAAAAARD4jOLE0ARUqIS2wNiwgPCBHILAOQ2O4BABiILAAUFiwQGBZZrABY2CwAENhOC2wNywuFzwtsDgsIDwgRyCwDkNjuAQAYiCwAFBYsEBgWWawAWNgsABDYbABQ2M4LbA5LLECABYlIC4gR7AAI0KwAiVJiopHI0cjYSBYYhshWbABI0KyOAEBFRQqLbA6LLAAFrAXI0KwBCWwBCVHI0cjYbEMAEKwC0MrZYouIyAgPIo4LbA7LLAAFrAXI0KwBCWwBCUgLkcjRyNhILAGI0KxDABCsAtDKyCwYFBYILBAUVizBCAFIBuzBCYFGllCQiMgsApDIIojRyNHI2EjRmCwBkOwAmIgsABQWLBAYFlmsAFjYCCwASsgiophILAEQ2BkI7AFQ2FkUFiwBENhG7AFQ2BZsAMlsAJiILAAUFiwQGBZZrABY2EjICCwBCYjRmE4GyOwCkNGsAIlsApDRyNHI2FgILAGQ7ACYiCwAFBYsEBgWWawAWNgIyCwASsjsAZDYLABK7AFJWGwBSWwAmIgsABQWLBAYFlmsAFjsAQmYSCwBCVgZCOwAyVgZFBYIRsjIVkjICCwBCYjRmE4WS2wPCywABawFyNCICAgsAUmIC5HI0cjYSM8OC2wPSywABawFyNCILAKI0IgICBGI0ewASsjYTgtsD4ssAAWsBcjQrADJbACJUcjRyNhsABUWC4gPCMhG7ACJbACJUcjRyNhILAFJbAEJUcjRyNhsAYlsAUlSbACJWG5CAAIAGNjIyBYYhshWWO4BABiILAAUFiwQGBZZrABY2AjLiMgIDyKOCMhWS2wPyywABawFyNCILAKQyAuRyNHI2EgYLAgYGawAmIgsABQWLBAYFlmsAFjIyAgPIo4LbBALCMgLkawAiVGsBdDWFAbUllYIDxZLrEwARQrLbBBLCMgLkawAiVGsBdDWFIbUFlYIDxZLrEwARQrLbBCLCMgLkawAiVGsBdDWFAbUllYIDxZIyAuRrACJUawF0NYUhtQWVggPFkusTABFCstsEMssDorIyAuRrACJUawF0NYUBtSWVggPFkusTABFCstsEQssDsriiAgPLAGI0KKOCMgLkawAiVGsBdDWFAbUllYIDxZLrEwARQrsAZDLrAwKy2wRSywABawBCWwBCYgICBGI0dhsAwjQi5HI0cjYbALQysjIDwgLiM4sTABFCstsEYssQoEJUKwABawBCWwBCUgLkcjRyNhILAGI0KxDABCsAtDKyCwYFBYILBAUVizBCAFIBuzBCYFGllCQiMgR7AGQ7ACYiCwAFBYsEBgWWawAWNgILABKyCKimEgsARDYGQjsAVDYWRQWLAEQ2EbsAVDYFmwAyWwAmIgsABQWLBAYFlmsAFjYbACJUZhOCMgPCM4GyEgIEYjR7ABKyNhOCFZsTABFCstsEcssQA6Ky6xMAEUKy2wSCyxADsrISMgIDywBiNCIzixMAEUK7AGQy6wMCstsEkssAAVIEewACNCsgABARUUEy6wNiotsEossAAVIEewACNCsgABARUUEy6wNiotsEsssQABFBOwNyotsEwssDkqLbBNLLAAFkUjIC4gRoojYTixMAEUKy2wTiywCiNCsE0rLbBPLLIAAEYrLbBQLLIAAUYrLbBRLLIBAEYrLbBSLLIBAUYrLbBTLLIAAEcrLbBULLIAAUcrLbBVLLIBAEcrLbBWLLIBAUcrLbBXLLMAAABDKy2wWCyzAAEAQystsFksswEAAEMrLbBaLLMBAQBDKy2wWyyzAAABQystsFwsswABAUMrLbBdLLMBAAFDKy2wXiyzAQEBQystsF8ssgAARSstsGAssgABRSstsGEssgEARSstsGIssgEBRSstsGMssgAASCstsGQssgABSCstsGUssgEASCstsGYssgEBSCstsGcsswAAAEQrLbBoLLMAAQBEKy2waSyzAQAARCstsGosswEBAEQrLbBrLLMAAAFEKy2wbCyzAAEBRCstsG0sswEAAUQrLbBuLLMBAQFEKy2wbyyxADwrLrEwARQrLbBwLLEAPCuwQCstsHEssQA8K7BBKy2wciywABaxADwrsEIrLbBzLLEBPCuwQCstsHQssQE8K7BBKy2wdSywABaxATwrsEIrLbB2LLEAPSsusTABFCstsHcssQA9K7BAKy2weCyxAD0rsEErLbB5LLEAPSuwQistsHossQE9K7BAKy2weyyxAT0rsEErLbB8LLEBPSuwQistsH0ssQA+Ky6xMAEUKy2wfiyxAD4rsEArLbB/LLEAPiuwQSstsIAssQA+K7BCKy2wgSyxAT4rsEArLbCCLLEBPiuwQSstsIMssQE+K7BCKy2whCyxAD8rLrEwARQrLbCFLLEAPyuwQCstsIYssQA/K7BBKy2whyyxAD8rsEIrLbCILLEBPyuwQCstsIkssQE/K7BBKy2wiiyxAT8rsEIrLbCLLLILAANFUFiwBhuyBAIDRVgjIRshWVlCK7AIZbADJFB4sQUBFUVYMFktAEu4AMhSWLEBAY5ZsAG5CAAIAGNwsQAHQrddAEY2ACMGACqxAAdCQA5TB0sEOwgvBicEGwYGCiqxAAdCQA5aBU8CQwY1BCsCIQQGCiqxAA1CvxUAEwAPAAwACgAHAAAGAAsqsQATQr8AQABAAEAAQABAAEAABgALKrkAAwAARLEkAYhRWLBAiFi5AAMAZESxKAGIUVi4CACIWLkAAwAARFkbsScBiFFYugiAAAEEQIhjVFi5AAMAAERZWVlZWUAOVQVNAj0GMQQpAh0EBg4quAH/hbAEjbECAESzBWQGAEREAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMgAyADIAMgbqAAAF3AAABuoAAAXcAAABXwFfAToBOgYYAAAGKP/wAV8BXwE6AToGGAYYAAAAAAYYBij/8P/wAWwBbAEUARQG4AAABuAF3AAA/wYG8P/wBvIF7P/w/vwA3wDfAL4AvgPI/74D0v+0AN8A3wC+AL4HJgMcB9AHHwMeBywDDgfQBx8DHgAAAAAACABmAAMAAQQJAAAArgAAAAMAAQQJAAEACgCuAAMAAQQJAAIADgC4AAMAAQQJAAMAMADGAAMAAQQJAAQAGgD2AAMAAQQJAAUARgEQAAMAAQQJAAYAGgFWAAMAAQQJAA4ANgFwAEMAbwBwAHkAcgBpAGcAaAB0ACAAMgAwADIAMAAgAFQAaABlACAAQQBuAHQAbwBuACAAUAByAG8AagBlAGMAdAAgAEEAdQB0AGgAbwByAHMAIAAoAGgAdAB0AHAAcwA6AC8ALwBnAGkAdABoAHUAYgAuAGMAbwBtAC8AZwBvAG8AZwBsAGUAZgBvAG4AdABzAC8AQQBuAHQAbwBuAEYAbwBuAHQALgBnAGkAdAApAEEAbgB0AG8AbgBSAGUAZwB1AGwAYQByADIALgAxADEANgA7AG4AZQB3AHQAOwBBAG4AdABvAG4ALQBSAGUAZwB1AGwAYQByAEEAbgB0AG8AbgAgAFIAZQBnAHUAbABhAHIAVgBlAHIAcwBpAG8AbgAgADIALgAxADEANgA7ACAAdAB0AGYAYQB1AHQAbwBoAGkAbgB0ACAAKAB2ADEALgA4AC4AMwApAEEAbgB0AG8AbgAtAFIAZQBnAHUAbABhAHIAaAB0AHQAcABzADoALwAvAHMAYwByAGkAcAB0AHMALgBzAGkAbAAuAG8AcgBnAC8ATwBGAEwAAwAAAAAAAP7NAGYAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAH//wAPAAEAAAAMAAAAAAAAAAIAAQABAAkAAQAAAAEAAAAKACQAMgACREZMVAAObGF0bgAOAAQAAAAA//8AAQAAAAFrZXJuAAgAAAABAAAAAQAEAAIACAABAAgAAgAcAAQAAAAkACwAAgADAAAAAAAAAAAAAAAAAAEAAgAIAAkAAQAJAAEAAQABAAgAAgACAAEAAQAAAAoAJgAoAAJERkxUAA5sYXRuABgABAAAAAD//wAAAAAAAAAAAAAAAA==) format("truetype");font-display:swap}
+h1{font-family:Cover,Anton,Impact,sans-serif}
+@media(max-width:760px),(pointer:coarse){
+ .loader{display:none}
+ header .logo{animation:markIn .38s ease-out}
+ #home:before,#book:before{display:none}
+ #machine:not(.live) img{animation:liftIn .52s ease-out both,drift 4s .52s ease-in-out infinite}
+ #machine canvas{opacity:0;transition:opacity .28s}
+ #machine.live canvas{opacity:1}
+ #machine.live img{display:block;opacity:0;transition:opacity .28s}
+ #machine.live.macro img{display:none}
+ #film{transition:opacity .55s}
+}
+@keyframes liftIn{from{transform:translateY(12px) scale(.96)}to{transform:none}}
+@keyframes markIn{from{opacity:.5;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes drift{0%,100%{transform:none}50%{transform:translateY(-1.3%) rotate(1deg)}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Men's Territory","telephone":"+79516628684","address":{"@type":"PostalAddress","streetAddress":"Съезжинская улица, 19","addressLocality":"Санкт-Петербург","addressCountry":"RU"},"openingHours":"Mo-Su 10:00-21:00","sameAs":["https://telegram.me/mensteritory","https://yandex.ru/maps/org/188800917806"],"geo":{"@type":"GeoCoordinates","latitude":59.954025,"longitude":30.299735}}</script>
-<script defer src="main.js?v=21"></script><script defer src="clipper.js?v=21"></script>
-<link rel="stylesheet" href="edition.css?v=21"><script defer src="edition.js?v=21"></script></head><body>
+
+</head><body>
 <div class="loader" aria-hidden="true"><img src="logo.svg" alt=""></div>
 <header><a href="#home" aria-label="На главную"><img class="logo" src="logo.svg" alt="Men's Territory"></a>
 <nav><a href="#culture">THE CULTURE</a><a href="#price">PRICE LIST</a><a href="#crew">THE CREW</a><a href="#lookbook">LOOKBOOK</a><a href="#spot">THE SPOT</a><a href="#contacts">CONTACTS</a></nav>
@@ -21,16 +340,16 @@
 <a class="cta" href="https://n791190.yclients.com/">ЗАПИСАТЬСЯ <svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
 <div class="bottom"><a href="#contacts"><svg width="17" viewBox="0 0 20 24" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M10 22Q2 13 2 9a8 8 0 0 1 16 0q0 4-8 13Z"/><circle cx="10" cy="9" r="2.7"/></svg>САНКТ-ПЕТЕРБУРГ <b>/</b> СЪЕЗЖИНСКАЯ, 19</a><a href="#culture" class="scroll">МЕРЧ <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3V21M4 13 12 21 20 13"/></svg></a></div>
 </section>
-<div id="machine" tabindex="0" role="group" aria-label="ICED OUT CLIPPER. Вращайте перетаскиванием или стрелками"><img fetchpriority="high" src="clipper.webp?v=15" alt="ICED OUT CLIPPER — машинка с бриллиантами Men's Territory"><canvas></canvas><div class="drag"><svg width="45" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M29 19C55 17 51 4 24 4S-6 17 19 19m-5-5 6 5-7 4"/></svg>360° <b>/</b> ВРАЩАЙ <button id="enlarge" aria-pressed="false">МАКРО <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12H20M12 4V20"/></svg></button></div></div>
+<div id="machine" tabindex="0" role="group" aria-label="ICED OUT CLIPPER. Вращайте перетаскиванием или стрелками"><img fetchpriority="high" decoding="async" src="clipper.webp?v=15" alt="ICED OUT CLIPPER — машинка с бриллиантами Men's Territory"><canvas></canvas><div class="drag"><svg width="45" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M29 19C55 17 51 4 24 4S-6 17 19 19m-5-5 6 5-7 4"/></svg>360° <b>/</b> ВРАЩАЙ <button id="enlarge" aria-pressed="false">МАКРО <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12H20M12 4V20"/></svg></button></div></div>
 <div class="ticker"><div>SAINT PETERSBURG <i><svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0Z"/></svg></i> <span>ЕЖЕДНЕВНО С 10 ДО 21</span> <i><svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0Z"/></svg></i> MEN'S TERRITORY <i><svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0Z"/></svg></i> </div></div>
 <section id="culture" class="block"><small>01 / МЕРЧ</small><h2>THE CULTURE</h2>
 <div class="merch">
 <div class="merch-head"><h3>Футболка</h3><div class="swatches" role="group" aria-label="Цвет футболки"><button aria-pressed="true">Чёрная</button><button aria-pressed="false">Белая</button></div></div>
 <div class="photos" aria-live="polite">
-<div><img src="tee-black.webp" alt="Чёрная футболка со спины" loading="lazy"></div>
+<div><img fetchpriority="low" src="tee-black.webp" alt="Чёрная футболка со спины" loading="lazy"></div>
 <div hidden><img src="tee-white.webp" alt="Белая футболка со спины" loading="lazy"><img src="front-white.webp" alt="Белая футболка спереди" loading="lazy"></div>
 </div><a class="link" href="https://telegram.me/mgmt43">УЗНАТЬ НАЛИЧИЕ <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a></div>
-<div id="chain" role="group" tabindex="0" aria-label="Серебряная цепь MEN’S TERRITORY. Вращайте перетаскиванием или стрелками"><img loading="lazy" src="chain.webp" alt="Цепь с чёрными камнями и фирменной подвеской"><canvas></canvas><div class="drag"><svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12H22M8 6 2 12 8 18M16 6 22 12 16 18"/></svg> 360° <button class="reverse" style="font:inherit;text-decoration:underline;text-underline-offset:4px;padding:12px 0">ГРАВИРОВКА</button> <button class="zoom" aria-pressed="false">МАКРО <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12H20M12 4V20"/></svg></button></div></div></section></div>
+<div id="chain" role="group" tabindex="0" aria-label="Серебряная цепь MEN’S TERRITORY. Вращайте перетаскиванием или стрелками"><img loading="lazy" fetchpriority="low" src="chain.webp" alt="Цепь с чёрными камнями и фирменной подвеской"><canvas></canvas><div class="drag"><svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12H22M8 6 2 12 8 18M16 6 22 12 16 18"/></svg> 360° <button class="reverse" style="font:inherit;text-decoration:underline;text-underline-offset:4px;padding:12px 0">ГРАВИРОВКА</button> <button class="zoom" aria-pressed="false">МАКРО <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12H20M12 4V20"/></svg></button></div></div></section></div>
 <section id="price" class="block light"><small>02 / УСЛУГИ И ЦЕНЫ</small><h2>PRICE LIST</h2>
 <div class="tabs"><button aria-pressed="true">A / ТОП-БАРБЕР</button><button aria-pressed="false">B / ПРЕМИУМ-БАРБЕР</button></div>
 <div id="tracks"></div><button id="more" class="link">ВЕСЬ ПРАЙС <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12H20M12 4V20"/></svg></button></section>
@@ -53,4 +372,327 @@
 <dialog id="pass" class="pop"><button class="close" aria-label="Закрыть"><svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5 19 19M19 5 5 19"/></svg></button><small>СЪЕЗЖИНСКАЯ, 19 / БИЛЕТ</small><h2>MT PASS</h2><p>Введи дату и время из подтверждения YCLIENTS. Это памятка, она не создаёт и не подтверждает запись.</p>
 <form id="passform"><label>Барбер<select id="passmaster"><option>TOKYO</option><option>Сергей</option><option>Фара</option></select></label><label>Дата визита<input id="passday" type="date" required></label><label>Время по Москве<input type="time" min="10:00" max="20:59" id="passtime" required></label><button class="cta">Сохранить PNG <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3V21M4 13 12 21 20 13"/></svg></button></form></dialog>
 <dialog id="portfolio" class="pop"><button class="close" aria-label="Закрыть"><svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5 19 19M19 5 5 19"/></svg></button><div id="profile"></div></dialog>
-</body></html>
+<script>const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const menu=$('#menu'),burger=$('#burger'),viewer=$('#viewer'),machine=$('#machine'),motion=matchMedia('(prefers-reduced-motion: reduce)')
+burger.onclick=()=>{menu.showModal();burger.setAttribute('aria-expanded','true')}
+menu.onclick=e=>{if(e.target.closest('button,a'))menu.close()}
+menu.onclose=()=>burger.setAttribute('aria-expanded','false')
+for(let i=0;i<4;i++){const copy=$('.ticker div').cloneNode(true);copy.setAttribute('aria-hidden',true);$('.ticker').append(copy)}
+const show=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('appear');show.unobserve(e.target)}}))
+all('h2').forEach(e=>show.observe(e))
+function scrollPage(){
+ $('header').classList.toggle('solid',scrollY>35)
+}
+addEventListener('scroll',scrollPage,{passive:true});addEventListener('resize',scrollPage);scrollPage()
+$('#promo').hidden=Date.now()>Date.parse('2027-02-04T23:59:59+03:00')
+const data=[
+['Мужская стрижка',45,2000,45,2500],
+['Стрижка на удлинённые волосы',60,2200,60,3200],
+['Детская стрижка до 12 лет',45,1600,45,2100],
+['Стрижка машинкой, 1–2 насадки',30,1400,30,1900],
+['Бритьё головы наголо',60,1600,45,1800],
+['Стрижка + борода',80,3200,90,3700],
+['Стрижка на удлинённые волосы + борода',90,3400,90,3900],
+['Стрижка машинкой, 1–2 насадки + борода',60,2600,60,3100],
+['Стрижка + бритьё лица',80,3200,80,3200],
+['Стрижка + борода + SPA для лица + воск на 3 зоны',120,5600,120,5500],
+['Стрижка + удаление волос в ушах и носу',60,3200],
+['Воск на 3 зоны (уши, брови, нос)',15,1400,15,1200],
+['Коррекция воском, 1 зона',10,600,10,400],
+['Коррекция бороды / усов',30,1600,30,2000],
+['Королевское бритьё',40,1600],
+['Камуфляж седины на бороде',45,1800,45,2000],
+['Камуфляж седины на голове',45,1800,45,2000],
+['Мытьё головы и укладка',20,1000],
+['SPA-уход за лицом',30,1600,30,2000],
+['Чёрная маска для лица',30,1000],['Патчи под глаза',10,400],['Окантовка с подбриванием',10,800],['Пилинг',10,1000],['Отец + сын',80,3200,80,3400]]
+let side=0,expanded=false
+function list(){
+ const k=1+side*2,rows=data.filter(r=>r[k])
+ $('#tracks').innerHTML=rows.slice(0,expanded?rows.length:6).map((r,i)=>'<div class="track"><em>'+String(i+1).padStart(2,'0')+'</em>'+r[0]+'<span>'+r[k]+' МИН</span><strong>'+r[k+1].toLocaleString('ru')+' ₽</strong></div>').join('')
+ $('#more').innerHTML=expanded?'СВЕРНУТЬ <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12H20"/></svg>':'ВСЕ УСЛУГИ ('+rows.length+') <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12H20M12 4V20"/></svg>'
+ all('.tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',side===i))
+}
+all('.tabs button').forEach((b,i)=>b.onclick=()=>{side=i;expanded=false;list()})
+$('#more').onclick=()=>{expanded=!expanded;list();if(!expanded)$('#price').scrollIntoView()}
+list()
+let photos,index
+function slide(delta){index=(index+delta+photos.length)%photos.length;$('#viewer img').src=photos[index]+'.webp';flash()}
+function gallery(sel,files,label){
+ files.forEach((f,i)=>{
+ const b=document.createElement('button');b.innerHTML='<img loading="lazy" src="'+f+'.webp" alt="'+label+' '+(i+1)+'">'
+ b.onclick=()=>{photos=files;index=i;slide(0);viewer.showModal()}
+ $(sel).append(b)
+ })}
+gallery('.strip',['fade',79,'crop',73,7,93,61,119,51,43,78,120,72,80],'Стрижка MEN’S TERRITORY №')
+gallery('.grid',['hall','wall','deck','rocky'],'Барбершоп на Съезжинской, фото')
+all('#lookbook .row button').forEach((b,i)=>b.onclick=()=>{
+ const el=$('.strip'),d=el.children[1].offsetLeft-el.children[0].offsetLeft
+ el.scrollTo({left:i?(el.scrollLeft+el.clientWidth>=el.scrollWidth-3?0:el.scrollLeft+d):(el.scrollLeft<2?el.scrollWidth:el.scrollLeft-d),behavior:motion.matches?'instant':'smooth'})})
+all('#viewer button').forEach((b,i)=>b.onclick=()=>i?slide(i===1?-1:1):viewer.close())
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+viewer.onkeydown=e=>{if(e.key==='ArrowRight')slide(1);if(e.key==='ArrowLeft')slide(-1)}
+
+all('.swatches button').forEach((btn,i)=>btn.onclick=()=>{
+ all('.photos>div').forEach((pair,j)=>pair.hidden=i!==j)
+ all('.swatches button').forEach((item,j)=>item.setAttribute('aria-pressed',j===i))
+})
+const tracks=[
+ {
+  "title": "Maison Margiela",
+  "artist": "ASHY 43",
+  "url": "https://music.apple.com/ru/album/maison-margiela/6814519444?i=6814519451&uo=4",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/46/7a/f1/467af125-e0e8-46cd-87e0-6836e45213b7/mzaf_7814039438203818675.plus.aac.p.m4a"
+ },
+ {
+  "title": "AMG",
+  "artist": "ASHY 43",
+  "url": "https://music.apple.com/ru/album/amg/6814519444?i=6814519459&uo=4",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7d/06/71/7d06718d-3de6-337b-0df5-983031946c8b/mzaf_2326913720429995644.plus.aac.p.m4a"
+ },
+ {
+  "title": "Мнение",
+  "artist": "ASHY 43 & D4P",
+  "url": "https://music.apple.com/ru/album/%D0%BC%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5/6814519444?i=6814519922&uo=4",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4f/d5/25/4fd525f1-6203-cdd1-8244-5a417d634b51/mzaf_12729181191578370554.plus.aac.p.m4a"
+ },
+ {
+  "title": "43 812 15 17",
+  "artist": "ASHY 43 & Admony",
+  "url": "https://music.apple.com/ru/album/43-812-15-17/6814519444?i=6814519927&uo=4",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/19/30/0d/19300d45-0252-3d51-94f1-a9e8b00f54f0/mzaf_6404973080259311993.plus.aac.p.m4a"
+ },
+ {
+  "title": "Окей",
+  "artist": "ASHY 43",
+  "url": "https://music.apple.com/ru/album/%D0%BE%D0%BA%D0%B5%D0%B9/6814519444?i=6814519933&uo=4",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b4/03/d5/b403d590-6b7b-7180-fd67-ba9e077f03a1/mzaf_3920334911264960499.plus.aac.p.m4a"
+ },
+ {
+  "title": "Не плачь",
+  "artist": "ASHY 43, NIKER & KNIGGHT",
+  "url": "https://music.apple.com/ru/album/%D0%BD%D0%B5-%D0%BF%D0%BB%D0%B0%D1%87%D1%8C/6814519444?i=6814519935&uo=4",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8a/46/db/8a46db1e-8978-891a-acb5-26ed91776828/mzaf_15602733575625580081.plus.aac.p.m4a"
+ },
+ {
+  "title": "Repeat",
+  "artist": "ASHY 43",
+  "url": "https://music.apple.com/ru/album/repeat/6814519444?i=6814519939&uo=4",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/35/26/ea/3526ea29-2d28-9fc7-e6cb-ea3334fc788d/mzaf_2139288213391210711.plus.aac.p.m4a"
+ },
+ {
+  "title": "Выдох",
+  "artist": "ASHY 43",
+  "url": "https://music.apple.com/ru/album/%D0%B2%D1%8B%D0%B4%D0%BE%D1%85/6814519444?i=6814520182&uo=4",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/99/64/86/99648670-a1be-fa8b-30ce-7dbc11961b64/mzaf_102479547359151554.plus.aac.p.m4a"
+ },
+ {
+  "title": "Унесенные ветром",
+  "artist": "ASHY 43 & NIKER",
+  "url": "https://music.apple.com/ru/album/%D1%83%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5-%D0%B2%D0%B5%D1%82%D1%80%D0%BE%D0%BC/6814519444?i=6814520185&uo=4",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/36/2a/66/362a667c-479a-1545-5f0b-0ff02e88e9c5/mzaf_7001317408569426630.plus.aac.p.m4a"
+ }
+]
+const player=$('#player'),feedback=$('#feedback')
+const sound=$('#sound')
+let active=3
+player.volume=.35
+async function startTrack(i){
+ feedback.textContent=''
+ if(active!==i||!player.src||player.error){
+  player.pause()
+  active=i
+  player.src=tracks[i].preview
+ }
+ try{await player.play()}catch(e){
+  if(e.name==='AbortError'||active!==i)return
+  problem()
+ }
+}
+function toggleTrack(i){
+ if(active===i&&!player.paused){player.pause();return}
+ startTrack(i)
+}
+sound.onclick=()=>toggleTrack(active)
+function syncPlayer(){
+ const playing=!player.paused&&!player.ended
+ sound.classList.toggle('pause-icon',playing)
+ sound.title=(playing?'Пауза':'Включить музыку')+' — '+tracks[active].title
+ sound.setAttribute('aria-label',sound.title)
+ $('#playback').textContent=playing?'Пауза':'Слушать'
+ $('#playing').textContent=tracks[active].artist+' / '+tracks[active].title
+ $('.vinyl').classList.toggle('playing',playing)
+ all('#beats button').forEach((b,j)=>{
+  const on=active===j&&playing
+  b.setAttribute('aria-pressed',on)
+  b.setAttribute('aria-label',(on?'Пауза — ':'Слушать отрывок — ')+tracks[j].title)
+ })
+}
+function problem(){feedback.textContent='Не удалось загрузить отрывок. Открой трек в Apple Music по стрелке справа.';syncPlayer()}
+tracks.forEach((song,i)=>{
+ const row=document.createElement('div')
+ row.className='song'
+ const b=document.createElement('button')
+ b.innerHTML='<em>'+String(i+1).padStart(2,'0')+'</em><strong>'+song.title+'</strong><i aria-hidden="true"></i>'
+ b.title=song.artist
+ b.onclick=()=>toggleTrack(i)
+ const link=document.createElement('a')
+ link.href=song.url;link.innerHTML='<svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg>';link.target='_blank';link.rel='noopener'
+ link.setAttribute('aria-label',song.artist+' — '+song.title+' в Apple Music')
+ row.append(b,link);$('#beats').append(row)
+})
+player.onplay=player.onplaying=player.onpause=syncPlayer
+player.onended=()=>startTrack((active+1)%tracks.length)
+player.onerror=problem
+player.ontimeupdate=()=>{
+ const pct=player.duration?player.currentTime/player.duration*100:0
+ $('#seek').value=pct*10
+ $('.vinyl').setAttribute('aria-valuenow',Math.round(pct))
+ $('#beats').style.setProperty('--pos',pct+'%')
+}
+syncPlayer()
+
+</script><script>const film=$('#film'),filmControl=$('#filmControl')
+let filmStopped=false,filmVisible=false
+let filmReady=!matchMedia('(max-width:760px), (pointer:coarse)').matches
+function allowFilm(){
+ if(filmReady)return
+ filmReady=true
+ animateFilm()
+}
+if(!filmReady){
+ window.addEventListener('clipper-ready',allowFilm,{once:true})
+ setTimeout(allowFilm,3200)
+}
+function animateFilm(){
+ if(!filmReady)return
+ const show=filmVisible&&!document.hidden&&!motion.matches&&!navigator.connection?.saveData
+ filmControl.hidden=!show
+ if(show&&!filmStopped){
+  if(!film.src)film.src=matchMedia('(max-width:760px) and (orientation:portrait)').matches?'mobile.mp4':'desktop.mp4'
+  film.play().catch(()=>{film.classList.remove('moving')})
+ }else film.pause()
+}
+film.onplaying=()=>film.classList.add('moving')
+filmControl.onclick=()=>{
+ filmStopped=!filmStopped
+ filmControl.classList.toggle('pause-icon',!filmStopped)
+ filmControl.setAttribute('aria-label',filmStopped?'Включить фоновое видео':'Остановить фоновое видео')
+ animateFilm()
+}
+new IntersectionObserver(([e])=>{filmVisible=e.isIntersecting;animateFilm()}).observe($('#home'))
+document.addEventListener('visibilitychange',animateFilm)
+motion.addEventListener('change',animateFilm)
+function nightMode(on){
+ document.body.classList.toggle('night',on)
+ $('#night').setAttribute('aria-pressed',String(on))
+ $('#night').textContent=on?'DAY':'NIGHT'
+ $('#night').title=on?'Дневной режим':'Ночной режим'
+ $('#book .bg').src=on?'noir.webp':'deck.webp'
+ animateFilm()
+}
+$('#night').onclick=()=>{
+ const on=!document.body.classList.contains('night')
+ nightMode(on)
+ try{localStorage.setItem('mtNight',String(on))}catch{}
+}
+try{if(localStorage.getItem('mtNight')==='true')nightMode(true)}catch{}
+function flash(){
+ if(motion.matches||document.body.classList.contains('night'))return
+ const target=viewer.open?viewer:$('.strip')
+ if(target.lastFlash&&Date.now()-target.lastFlash<800)return
+ target.lastFlash=Date.now()
+ target.animate([{filter:'brightness(1.7) contrast(.9)'},{filter:'brightness(1)'}],{duration:280})
+}
+$('.strip').addEventListener('scrollend',flash)
+const clients='https://n791190.yclients.com/company/742595/personal/select-services?o=m'
+const crew=[
+ ['Фара','Премиум-барбер',4244646,'https://t.me/mensteritory/57'],
+ ['TOKYO','Топ-барбер',4112196,null],
+ ['Сергей','Топ-барбер',2730599,'https://t.me/mensteritory/77']
+]
+crew.forEach(([name,rank,id,work],i)=>{
+ const portrait=id===2730599?'sergey.jpg':'m'+(i+1)+'.webp'
+ const art=document.createElement('article')
+ art.innerHTML='<button class="cover" aria-haspopup="dialog"><img loading="lazy" src="'+portrait+'" alt=""><strong>'+name+'</strong><span>'+rank+'</span></button><a class="link" href="'+clients+id+'" target="_blank" rel="noopener">ЗАПИСАТЬСЯ <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>'
+ art.querySelector('button').onclick=()=>{
+  $('#profile').innerHTML='<small>'+rank+'</small><h3>'+name+'</h3><img src="'+portrait+'" alt="'+name+'"><p>Мужская стрижка · '+(i?'2 000':'2 500')+' ₽<br>Стрижка и борода · '+(i?'3 200':'3 700')+' ₽</p>'+(work?'<a class="link" target="_blank" rel="noopener" href="'+work+'">РАБОТЫ МАСТЕРА <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>':'<a class="link" href="#lookbook">ОБЩИЙ ЛУКБУК <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3V21M4 13 12 21 20 13"/></svg></a>')+'<a class="cta" target="_blank" rel="noopener" href="'+clients+id+'">ЗАПИСАТЬСЯ <svg class="mt-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>'
+  $('#portfolio').showModal()
+ }
+ $('#crewCovers').append(art)
+})
+all('.pop').forEach(dialog=>dialog.onclick=e=>{if(e.target.closest('.close,a'))dialog.close()})
+const frames=['street','car','hands','skate','studio','session','backstage','fara']
+gallery('.frames',frames,'MT CAM, кадр')
+all('.frames button').forEach((b,i)=>{
+ b.insertAdjacentHTML('beforeend','<span>MT—0'+(i+1)+'<em>'+(i<6?'02.08.25':i===6?'17.07.25':'21.10.25')+'</em></span>')
+})
+all('#camera .row button').forEach((b,i)=>b.onclick=()=>{
+ const rail=$('.frames'),d=rail.children[1].offsetLeft-rail.children[0].offsetLeft
+ rail.scrollTo({left:i?(rail.scrollLeft>=rail.scrollWidth-rail.clientWidth-4?0:rail.scrollLeft+d):(rail.scrollLeft<4?rail.scrollWidth:rail.scrollLeft-d),behavior:motion.matches?'instant':'smooth'})
+})
+let tap=null
+const chain=$('#chain')
+chain.addEventListener('pointerdown',e=>{tap=[e.clientX,e.clientY]})
+function gift(){if(!$('#promo').hidden)$('#gift').showModal()}
+chain.addEventListener('click',e=>{
+ if(e.target.closest('button,.drag')||!tap)return
+ if(Math.hypot(e.clientX-tap[0],e.clientY-tap[1])<7)gift()
+ tap=null
+})
+chain.addEventListener('keydown',e=>{if(e.target===chain&&e.key==='Enter'){e.preventDefault();gift()}})
+$('#prev').onclick=()=>startTrack((active+tracks.length-1)%tracks.length)
+$('#next').onclick=()=>startTrack((active+1)%tracks.length)
+$('#playback').onclick=()=>toggleTrack(active)
+const vinyl=$('.vinyl')
+function seek(pos){if(Number.isFinite(player.duration))player.currentTime=Math.max(0,Math.min(player.duration,pos))}
+$('#seek').oninput=e=>seek(player.duration*e.target.value/1000)
+let angle=null,turn=0
+function bearing(e){const rect=vinyl.getBoundingClientRect();return Math.atan2(e.clientY-rect.y-rect.height/2,e.clientX-rect.x-rect.width/2)}
+vinyl.onpointerdown=e=>{
+ vinyl.setPointerCapture(e.pointerId)
+ angle=bearing(e);turn=0
+ vinyl.classList.add('scrub')
+}
+vinyl.onpointermove=e=>{
+ if(angle===null)return
+ const a=bearing(e),delta=Math.atan2(Math.sin(a-angle),Math.cos(a-angle))
+ angle=a;turn+=delta
+ vinyl.style.rotate=turn+'rad'
+ seek(player.currentTime+delta*player.duration/(Math.PI*2))
+}
+vinyl.onlostpointercapture=()=>{angle=null;vinyl.classList.remove('scrub');vinyl.style.rotate=''}
+vinyl.onkeydown=e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seek(player.currentTime+(e.key==='ArrowRight'?2:-2))}
+ if(e.key===' '){e.preventDefault();toggleTrack(active)}
+}
+$('#makepass').onclick=()=>$('#pass').showModal()
+$('#passform').onsubmit=e=>{
+ e.preventDefault()
+ const c=document.createElement('canvas'),ctx=c.getContext('2d')
+ c.width=1080;c.height=1440
+ ctx.fillStyle='#111';ctx.fillRect(0,0,c.width,c.height)
+ ctx.fillStyle='#f6f5f1';ctx.fillRect(36,36,1008,1368)
+ ctx.fillStyle='#111'
+ function line(str,y,font){ctx.font=font;ctx.fillText(str,92,y,894)}
+ line('MEN’S TERRITORY®',235,'148px Anton')
+ line('САНКТ-ПЕТЕРБУРГ     /     СЪЕЗЖИНСКАЯ, 19',321,'bold 36px Arial')
+ ctx.fillRect(92,394,894,5)
+ line($('#passday').value.split('-').reverse().join('.'),590,'148px Anton')
+ line($('#passtime').value+'   МСК',758,'bold 120px Arial')
+ line('Барбер  /  '+$('#passmaster').value,892,'bold 68px Arial')
+ for(let x=92;x<986;x+=30)ctx.fillRect(x,984,15,4)
+ line('+7 951 662 86 84',1134,'bold 68px Arial')
+ line('Памятка о визите. Проверь запись в YCLIENTS.',1300,'36px Arial')
+ const a=document.createElement('a');a.href=c.toDataURL();a.download='MT-PASS-'+$('#passday').value+'.png'
+ const img=new Image()
+ img.id='passPreview';img.alt='Билет на '+$('#passday').value+' в '+$('#passtime').value
+ img.src=a.href;img.style.cssText='display:block;width:100%;margin-top:20px;user-select:auto;-webkit-touch-callout:default'
+ $('#passPreview')?.remove()
+ $('#passform').after(img)
+ $('#passform').oninput=()=>img.remove()
+ document.body.append(a);a.click();a.remove()
+ img.scrollIntoView({block:'nearest'})
+}
+
+</script><script async src="clipper.js?v=22"></script></body></html>

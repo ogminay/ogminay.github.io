@@ -1,4 +1,5 @@
 ;(()=>{
+const pocket=matchMedia('(max-width:760px), (pointer:coarse)').matches
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 if(navigator.connection?.saveData||navigator.deviceMemory<=2||reduce.matches)return
 const loadScript=src=>new Promise((resolve,reject)=>{
@@ -9,7 +10,7 @@ async function buffer(path){
  if(window.icedAssets)return Uint8Array.from(atob(window.icedAssets[path]),x=>x.charCodeAt(0)).buffer
  if(window.DecompressionStream){
   try{
-   const url=path==='studio.f16'?'light.bin':path.replace('.glb','.bin')
+   const url=pocket&&path==='studio.f16'?'softbox.bin':pocket&&path==='iced-out.glb'?'pocket.bin':path==='studio.f16'?'light.bin':path.replace('.glb','.bin')
    const response=await fetch(url+'?v=18',{priority:'low'})
    if(!response.ok)throw Error(url)
    const bytes=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
@@ -142,17 +143,19 @@ function accents(T,root,xyz){
 let runtime,lightData
 async function mount(el){
  const chain=el.id==='chain',canvas=el.querySelector('canvas')
- const context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'})
- if(!context)return
+ if(!window.WebGL2RenderingContext)return
  if(!runtime)runtime=Promise.all([window.THREE||loadScript('three.min.js'),location.protocol==='file:'?loadScript('offline.js'):null])
  if(location.protocol==='file:')await runtime
  if(!lightData)lightData=buffer('studio.f16')
  const [glb,hdr]=await Promise.all([buffer(chain?'chain.glb':'iced-out.glb'),lightData,runtime])
+ if(document.hidden)await new Promise(resolve=>document.addEventListener('visibilitychange',resolve,{once:true}))
+ const context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'})
+ if(!context)return
  const T=THREE,renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(26,1,.04,48),root=new T.Group()
 
  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1
  scene.add(root)
- const width=hdr.byteLength===262144?512:1024,height=width/2
+ const width=hdr.byteLength===65536?256:hdr.byteLength===262144?512:1024,height=width/2
  const env=new T.DataTexture(new Uint16Array(hdr),width,height,T.RedFormat,T.HalfFloatType)
  env.flipY=true;env.minFilter=env.magFilter=T.LinearFilter;env.needsUpdate=true
  const rgba=new Uint16Array(width*height*4),mono=env.image.data
@@ -161,8 +164,10 @@ async function mount(el){
   rgba[k]=rgba[k+1]=rgba[k+2]=panel?T.DataUtils.toHalfFloat(2.8):mono[i];rgba[k+3]=15360}
  const map=new T.DataTexture(rgba,width,height,T.RGBAFormat,T.HalfFloatType)
  map.flipY=true;map.mapping=T.EquirectangularReflectionMapping;map.minFilter=map.magFilter=T.LinearFilter;map.needsUpdate=true
+ if(pocket)await new Promise(requestAnimationFrame)
  const pmrem=new T.PMREMGenerator(renderer)
  scene.environment=pmrem.fromEquirectangular(map).texture;map.dispose();pmrem.dispose()
+ if(pocket)await new Promise(requestAnimationFrame)
  unpack(T,glb,root,env,chain)
  const key=new T.DirectionalLight(0xffffff,1.9);scene.add(key)
  const fill=new T.DirectionalLight(0xffffff,1.1);fill.position.set(-4,1,-2);scene.add(fill)
@@ -186,7 +191,7 @@ async function mount(el){
  el.onlostpointercapture=()=>drag=false
  window.addEventListener('pointermove',e=>{if(drag){spin+=(e.clientX-last)*.024;last=e.clientX}else if(e.pointerType==='mouse'){px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5}})
  el.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){skip();e.preventDefault();spin+=e.key==='ArrowRight'?.45:-.45}}
- function resize(){renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<761?1.5:2,1380/el.clientWidth));renderer.setSize(el.clientWidth,el.clientHeight,false)}
+ function resize(){renderer.setPixelRatio(Math.min(devicePixelRatio,pocket?1.35:2,1380/el.clientWidth));renderer.setSize(el.clientWidth,el.clientHeight,false)}
  resize();window.addEventListener('resize',resize)
  const smooth=x=>x*x*(3-2*x)
  const clamp=x=>Math.max(0,Math.min(x,1))
@@ -198,7 +203,7 @@ async function mount(el){
   queue()
   if(time-prev<(innerWidth<761?32:15))return
   const dt=Math.min(.09,(time-prev)/1000);prev=time
-  if(start===null)start=time>2600?-5000:Math.max(time,530)
+  if(start===null)start=pocket||time>2600?-5000:Math.max(time,530)
   if(scrollY>3||chain)skip()
   const t=time*.001,elapsed=(time-start)*.001,mobile=innerWidth<761
   let zoom=smooth(clamp(elapsed/.72))*(1-smooth(clamp((elapsed-.72)/1.44)))
@@ -231,7 +236,8 @@ async function mount(el){
   key.intensity=night?4.6:1.9
   key.position.set(4*Math.cos(t*.78),night?-2:5,4)
   renderer.render(scene,camera)
-  el.classList.add('live');el.classList.toggle('macro',zoom>.03);el.classList.toggle('inspecting',manual>.01)
+  if(!el.classList.contains('live')){el.classList.add('live');if(!chain)window.dispatchEvent(new Event('clipper-ready'))}
+  el.classList.toggle('macro',zoom>.03);el.classList.toggle('inspecting',manual>.01)
  }
  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;queue()})
  observer.observe(el)
@@ -244,7 +250,13 @@ async function mount(el){
 const lazy=new IntersectionObserver(entries=>{
  for(const entry of entries)if(entry.isIntersecting){
   lazy.unobserve(entry.target)
-  requestAnimationFrame(()=>mount(entry.target).catch(console.warn))
+  const load=()=>mount(entry.target).catch(console.warn)
+  if(!pocket||entry.target.id==='chain')requestAnimationFrame(load)
+  else {
+   const poster=entry.target.querySelector('img')
+   const ready=poster.decode?poster.decode().catch(()=>{}):Promise.resolve()
+   Promise.race([ready,new Promise(resolve=>setTimeout(resolve,900))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(load)))
+  }
  }
 },{rootMargin:'0px 0px -3% 0px'})
 document.querySelectorAll('#machine,#chain').forEach(el=>lazy.observe(el))

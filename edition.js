@@ -1,6 +1,17 @@
 const film=$('#film'),filmControl=$('#filmControl')
 let filmStopped=false,filmVisible=false
+let filmReady=!matchMedia('(max-width:760px), (pointer:coarse)').matches
+function allowFilm(){
+ if(filmReady)return
+ filmReady=true
+ animateFilm()
+}
+if(!filmReady){
+ window.addEventListener('clipper-ready',allowFilm,{once:true})
+ setTimeout(allowFilm,3200)
+}
 function animateFilm(){
+ if(!filmReady)return
  const show=filmVisible&&!document.hidden&&!motion.matches&&!navigator.connection?.saveData
  filmControl.hidden=!show
  if(show&&!filmStopped){
