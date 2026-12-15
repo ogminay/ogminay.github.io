@@ -1,15 +1,21 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const menu=$('#menu'),burger=$('#burger'),viewer=$('#viewer'),machine=$('#machine'),motion=matchMedia('(prefers-reduced-motion: reduce)')
-if(matchMedia('(max-width:760px), (pointer:coarse)').matches&&!motion.matches){
+{
  const splash=$('.loader')
- const reveal=()=>splash.classList.add('ready')
- splash.onclick=reveal
- if(location.hash&&location.hash!=='#home')splash.style.display='none'
- const covers=[$('#home picture img'),machine.querySelector('img')]
- const decoded=covers.map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve())
- const minimum=new Promise(resolve=>setTimeout(resolve,300))
- const cutoff=setTimeout(reveal,1320)
- Promise.all([...decoded,minimum,document.fonts.ready]).then(()=>{clearTimeout(cutoff);reveal()})
+ function dismiss(){
+  splash.hidden=true
+  window.removeEventListener('keydown',onKey)
+  window.removeEventListener('scroll',dismiss)
+ }
+ function onKey(e){if(e.key==='Escape'||e.key==='Tab')dismiss()}
+ if(motion.matches||(location.hash&&location.hash!=='#home'))dismiss()
+ else{
+  splash.onclick=dismiss
+  splash.onanimationend=e=>{if(e.animationName==='openStage')dismiss()}
+  window.addEventListener('keydown',onKey)
+  window.addEventListener('scroll',dismiss,{passive:true})
+  setTimeout(dismiss,2350)
+ }
 }
 burger.onclick=()=>{menu.showModal();burger.setAttribute('aria-expanded','true')}
 menu.onclick=e=>{if(e.target.closest('button,a'))menu.close()}
