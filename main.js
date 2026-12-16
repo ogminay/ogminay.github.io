@@ -5,14 +5,17 @@ const menu=$('#menu'),burger=$('#burger'),viewer=$('#viewer'),machine=$('#machin
  function dismiss(){
   splash.hidden=true
   window.removeEventListener('keydown',onKey)
-  window.removeEventListener('scroll',dismiss)
+  window.removeEventListener('scroll',onScroll)
+ }
+ function onScroll(){
+  if(!matchMedia('(max-width:760px), (pointer:coarse), (hover:none)').matches)dismiss()
  }
  function onKey(e){if(e.key==='Escape'||e.key==='Tab')dismiss()}
  if(motion.matches||(location.hash&&location.hash!=='#home'))dismiss()
  else{
-  splash.onanimationend=e=>{if(e.target===splash&&e.animationName==='openStage')dismiss()}
+  splash.onanimationend=e=>{if(e.target===splash&&['openStage','mobileStage'].includes(e.animationName))dismiss()}
   window.addEventListener('keydown',onKey)
-  window.addEventListener('scroll',dismiss,{passive:true})
+  window.addEventListener('scroll',onScroll,{passive:true})
   setTimeout(dismiss,3300)
  }
 }

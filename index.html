@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MEN'S TERRITORY®︎ — барбершоп в Санкт-Петербурге</title>
 <meta name="description" content="Мужские и детские стрижки, оформление бороды и бритьё на Съезжинской, 19. Цены, работы барберов и онлайн-запись в Men's Territory. Ежедневно с 10 до 21.">
-<meta name="theme-color" content="#050505"><link rel="icon" href="logo.svg"><link rel="preload" href="logo.svg" as="image" fetchpriority="high"><link rel="preload" href="clipper.webp?v=15" as="image" fetchpriority="high"><style>@font-face{font-family:Hours;src:url(hours.ttf);font-weight:900;font-display:swap}
+<meta name="theme-color" content="#000000"><link rel="icon" href="logo.svg"><link rel="preload" href="logo.svg" as="image" fetchpriority="high"><link rel="preload" href="clipper.webp?v=15" as="image" fetchpriority="high"><style>@font-face{font-family:Hours;src:url(hours.ttf);font-weight:900;font-display:swap}
 @font-face{font-family:Anton;src:url(display.ttf);font-display:swap}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px;--pad:5vw;--bar:clamp(50px,7svh,78px);--hero:max(630px,100svh - var(--bar));--size:min(49vw,81svh);--white:#f5f4f0}
 body{margin:0;color:var(--white);background:#0b0b0b;font:16px Arial,sans-serif}
@@ -360,6 +360,23 @@ html:has(.loader:not([hidden])){overscroll-behavior:none;background:#000}
 }
 @keyframes whole{from{opacity:0}to{opacity:1}}
 @keyframes lockup{0%,55%{transform:none}59%{transform:scale(.97)}67%,83%{transform:none;opacity:1}100%{transform:scale(1.09);opacity:0}}
+/* Keep the document out of the paint tree while the mark is visible. */
+@media (max-width:760px), (pointer:coarse), (hover:none){
+ html:has(.loader:not([hidden])),body:has(>.loader:not([hidden])){
+  background:#000;overflow:hidden;overscroll-behavior:none
+ }
+ .loader{height:auto;min-height:100%;touch-action:pinch-zoom;overflow:hidden;animation-name:mobileStage}
+ .loader:not([hidden])~:is(header,main,footer,dialog){visibility:hidden}
+ .loader::before{display:none}
+ .assembly{animation-name:mobileLockup}
+}
+@keyframes mobileLockup{
+ 0%,55%{transform:none}
+ 59%{transform:scale(.97)}
+ 67%,82%{opacity:1;transform:none}
+ 95%,100%{opacity:0;transform:scale(1.09)}
+}
+@keyframes mobileStage{0%,100%{background:#000;opacity:1}}
 @keyframes openStage{0%,85%{opacity:1}100%{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.loader{display:none}}
 
@@ -380,7 +397,7 @@ html.touch-chain #chain:focus,html.touch-chain #chain button:focus,html.touch-ch
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Men's Territory","telephone":"+79516628684","address":{"@type":"PostalAddress","streetAddress":"Съезжинская улица, 19","addressLocality":"Санкт-Петербург","addressCountry":"RU"},"openingHours":"Mo-Su 10:00-21:00","sameAs":["https://telegram.me/mensteritory","https://yandex.ru/maps/org/188800917806"],"geo":{"@type":"GeoCoordinates","latitude":59.954025,"longitude":30.299735}}</script>
 
-</head><body data-edition="32">
+<noscript><style>.loader{display:none!important}.loader~*{visibility:visible!important}html,body{overflow:auto!important}</style></noscript></head><body data-edition="33">
 <div class="loader" aria-hidden="true"><span class="assembly">
 <img class="upper" src="logo.svg" fetchpriority="high" alt="">
 <img class="lower" src="logo.svg" fetchpriority="high" alt="">
@@ -439,14 +456,17 @@ const menu=$('#menu'),burger=$('#burger'),viewer=$('#viewer'),machine=$('#machin
  function dismiss(){
   splash.hidden=true
   window.removeEventListener('keydown',onKey)
-  window.removeEventListener('scroll',dismiss)
+  window.removeEventListener('scroll',onScroll)
+ }
+ function onScroll(){
+  if(!matchMedia('(max-width:760px), (pointer:coarse), (hover:none)').matches)dismiss()
  }
  function onKey(e){if(e.key==='Escape'||e.key==='Tab')dismiss()}
  if(motion.matches||(location.hash&&location.hash!=='#home'))dismiss()
  else{
-  splash.onanimationend=e=>{if(e.target===splash&&e.animationName==='openStage')dismiss()}
+  splash.onanimationend=e=>{if(e.target===splash&&['openStage','mobileStage'].includes(e.animationName))dismiss()}
   window.addEventListener('keydown',onKey)
-  window.addEventListener('scroll',dismiss,{passive:true})
+  window.addEventListener('scroll',onScroll,{passive:true})
   setTimeout(dismiss,3300)
  }
 }
